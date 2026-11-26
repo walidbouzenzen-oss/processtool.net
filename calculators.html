@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free hydraulic calculators | Flowmax</title>
+<meta name="description" content="Free online hydraulic calculators for engineers: pipe pressure drop for water by Hazen-Williams, and water hammer surge pressure by Joukowsky.">
+<link rel="canonical" href="https://processtool.net/calculators">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Free hydraulic calculators | Flowmax">
+<meta property="og:description" content="Free online hydraulic calculators for engineers: pipe pressure drop for water by Hazen-Williams, and water hammer surge pressure by Joukowsky.">
+<meta property="og:url" content="https://processtool.net/calculators">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611261842">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free tools</div><h1>Free hydraulic calculators</h1><p>Quick checks for a pipe, in your browser: free, no sign-up, nothing to install. Each calculator shows its formula and a worked example, so you can check the number by hand.</p><div class="cta"><a class="btn white" href="pressure-drop-calculator.html">Pipe pressure drop</a><a class="btn out" href="surge-pressure-calculator.html">Water hammer surge</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section style="padding-top:44px"><div class="wrap">
+  <div class="grid3 tools">
+    <a class="feature tool" href="pressure-drop-calculator.html"><div class="ic"><svg viewBox="4.20 4.75 14.20 14.20" aria-hidden="true"><path d="M16.8 8.4 H9.4 C8.1 8.4 7.1 9.4 7.1 10.7 V16.5" fill="none" stroke="#0f6fc6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.6 7.9 H9.4 C7.8 7.9 6.6 9.1 6.6 10.7 V16.4" fill="none" stroke="#9cc3ec" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="16.8" y1="7.1" x2="16.8" y2="9.7" fill="none" stroke="#8A939E" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="11.3" y1="7.1" x2="11.3" y2="9.7" fill="none" stroke="#8A939E" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="5.8" y1="11.5" x2="8.4" y2="11.5" fill="none" stroke="#8A939E" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="5.8" y1="16.6" x2="8.4" y2="16.6" fill="none" stroke="#8A939E" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Pipe pressure drop (Hazen-Williams)</h3><p>The velocity, the friction head loss and the pressure drop of water in a pipe, from the flow, the internal diameter, the length and the C-factor, with the elevation change.</p><span class="more">Open the calculator &rarr;</span></a>
+    <a class="feature tool" href="surge-pressure-calculator.html"><div class="ic"><svg viewBox="3.90 4.00 16.20 16.20" aria-hidden="true"><path d="M7.4 12.6 L16.5 18.3 V12.6 L7.4 18.3 Z" fill="none" stroke="#0f6fc6" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15.45" x2="12" y2="8.6" fill="none" stroke="#0f6fc6" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.9 8.6 C9.9 5.9 14.1 5.9 14.1 8.6 Z" fill="#0f6fc6"/><path d="M9.9 8.6 C9.9 5.9 14.1 5.9 14.1 8.6 Z" fill="none" stroke="#0f6fc6" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><line x1="5.5" y1="15.45" x2="7.4" y2="15.45" fill="none" stroke="#0f6fc6" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><line x1="16.5" y1="15.45" x2="18.5" y2="15.45" fill="none" stroke="#0f6fc6" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Water hammer surge (Joukowsky)</h3><p>The wave speed of the pipe, the Joukowsky pressure rise when a valve stops the flow, and the critical closure time 2L/a, for steel, ductile iron, PVC, PE and GRP pipes.</p><span class="more">Open the calculator &rarr;</span></a>
+    <div class="feature tool soon"><div class="ic"><svg viewBox="1.40 1.40 21.20 21.20" aria-hidden="true"><rect x="5.0" y="3.0" width="14.0" height="18.0" rx="2.5" fill="none" stroke="#0f6fc6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.5" y="5.5" width="9.0" height="4.0" rx="1.0" fill="#dcebfa"/><rect x="7.5" y="5.5" width="9.0" height="4.0" rx="1.0" fill="none" stroke="#0f6fc6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.8" cy="13.5" r="1" fill="#0f6fc6"/><circle cx="12" cy="13.5" r="1" fill="#0f6fc6"/><circle cx="15.2" cy="13.5" r="1" fill="#0f6fc6"/><circle cx="8.8" cy="17.5" r="1" fill="#0f6fc6"/><circle cx="12" cy="17.5" r="1" fill="#0f6fc6"/><circle cx="15.2" cy="17.5" r="1" fill="#0f6fc6"/></svg></div><h3>More to come</h3><p>More quick checks will follow. Tell us which calculation you would like to find here.</p><a class="more" href="contact.html">Suggest a calculator &rarr;</a></div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap">
+  <div class="center"><span class="label">One pipe, or the whole network</span><h2>When a calculator is not enough.</h2><p>A calculator checks one pipe with one flow. In a network the flow splits between the branches, the pumps run on their curves, the valves hold their set points, and a pump trip sends pressure waves through every line. Flowmax solves the whole network, in steady state and in time, with every case side by side.</p></div>
+  <div class="cta" style="justify-content:center"><a class="btn blue" href="liquid.html">Liquid networks &rarr;</a><a class="btn line" href="transient.html">Surge and water hammer &rarr;</a></div>
+</div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611261842"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

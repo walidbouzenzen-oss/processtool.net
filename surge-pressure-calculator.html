@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water hammer surge pressure calculator | Flowmax</title>
+<meta name="description" content="Free water hammer calculator: wave speed, Joukowsky surge pressure and critical closure time 2L/a for steel, ductile iron, PVC, PE and GRP pipes.">
+<link rel="canonical" href="https://processtool.net/surge-pressure-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Water hammer surge pressure calculator | Flowmax">
+<meta property="og:description" content="Free water hammer calculator: wave speed, Joukowsky surge pressure and critical closure time 2L/a for steel, ductile iron, PVC, PE and GRP pipes.">
+<meta property="og:url" content="https://processtool.net/surge-pressure-calculator">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611261842">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Water hammer surge pressure calculator (Joukowsky)","url":"https://processtool.net/surge-pressure-calculator","description":"Free water hammer calculator: wave speed, Joukowsky surge pressure and critical closure time 2L/a for steel, ductile iron, PVC, PE and GRP pipes.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>Water hammer surge pressure calculator (Joukowsky)</h1><p>The pressure rise when a valve stops the flow in a pipe: the wave speed, the Joukowsky surge and the critical closure time 2L/a. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="jk-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your pipe and valve</h2>
+      <fieldset><legend>WHAT YOU KNOW</legend><div class="radios"><label><input type="radio" name="jk-by" id="jk-by-q" value="q" checked> The flow the valve stops</label><label><input type="radio" name="jk-by" id="jk-by-v" value="v"> The velocity change &Delta;v</label></div></fieldset>
+      <div class="f" id="jk-q-f"><label for="jk-q">FLOW STOPPED BY THE VALVE</label><div class="pair"><input id="jk-q" type="number" inputmode="decimal" step="any" min="0" value="150"><select id="jk-qu" aria-label="Flow unit"><option value="m3h" selected>m&sup3;/h</option><option value="lmin">L/min</option></select></div><small>The whole flow stopped: &Delta;v = flow / pipe area.</small></div>
+      <div class="f" id="jk-dv-f" hidden><label for="jk-dv">VELOCITY CHANGE &Delta;v <span class="u">m/s</span></label><input id="jk-dv" type="number" inputmode="decimal" step="any" min="0" value="1.5"></div>
+      <div class="f"><label for="jk-mat">PIPE MATERIAL</label><select id="jk-mat"><option value="steel" selected>Steel (E = 207 GPa)</option><option value="di">Ductile iron (E = 169 GPa)</option><option value="pvc">PVC-U (E = 3 GPa)</option><option value="pe">PE100 (E = 1.1 GPa)</option><option value="grp">GRP (E = 20 GPa)</option><option value="custom">Other material: enter E</option></select></div>
+      <div class="f"><label for="jk-e">YOUNG'S MODULUS OF THE PIPE E <span class="u">GPa</span></label><input id="jk-e" type="number" inputmode="decimal" step="any" min="0" value="207"><small>A typical value for the material: enter your supplier's if you have it.</small></div>
+      <div class="f2">
+        <div class="f"><label for="jk-d">INTERNAL DIAMETER <span class="u">mm</span></label><input id="jk-d" type="number" inputmode="decimal" step="any" min="0" value="200"></div>
+        <div class="f"><label for="jk-t">WALL THICKNESS <span class="u">mm</span></label><input id="jk-t" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+      </div>
+      <div class="f"><label for="jk-l">PIPE LENGTH <span class="u">m</span></label><input id="jk-l" type="number" inputmode="decimal" step="any" min="0" value="1000"><small>From the valve to the tank or reservoir that reflects the wave.</small></div>
+      <div class="f"><label for="jk-tc">VALVE CLOSURE TIME t<sub>c</sub> <span class="u">s</span></label><input id="jk-tc" type="number" inputmode="decimal" step="any" min="0" value="1"></div>
+      <button class="btn line" type="button" id="jk-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="res"><span>Velocity change &Delta;v</span><b><span id="jk-dvo">&ndash;</span><i>m/s</i></b></div>
+      <div class="res"><span>Wave speed a</span><b><span id="jk-a">&ndash;</span><i>m/s</i></b></div>
+      <div class="res"><span>Critical time 2L/a</span><b><span id="jk-tcr">&ndash;</span><i>s</i></b></div>
+      <div class="res"><span>Joukowsky head rise &Delta;H</span><b><span id="jk-dh">&ndash;</span><i>m</i></b></div>
+      <div class="res main"><span>Joukowsky pressure rise &Delta;P<sub>J</sub></span><b><span id="jk-dp">&ndash;</span><i>bar</i></b></div>
+      <div class="res"><span id="jk-est-l">Surge for this closure time</span><b><span id="jk-est">&ndash;</span><i>bar</i></b></div>
+      <div class="msg" id="jk-msg" role="status"></div>
+      <p class="private">Water: bulk modulus K = 2.2 GPa, 1000 kg/m&sup3;, g = 9.81 m/s&sup2;. The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text">
+  <div class="center" style="margin-bottom:10px"><span class="label">The formulas</span><h2>How the surge is calculated.</h2></div>
+  <p>When a valve stops the flow, a pressure wave runs from the valve to the far end of the pipe and back at the wave speed a. Its speed depends on the water and on how much the pipe wall stretches:</p>
+  <div class="formula"><span>a = &radic;( (K / &rho;) /&nbsp;</span><span>(1 + K &middot; D / (E &middot; e)) )</span></div>
+  <p>The Joukowsky equation gives the rise when the flow stops faster than the wave's round trip, 2L/a:</p>
+  <div class="formula multi"><span>&Delta;H = a &middot; &Delta;v / g</span><span>&Delta;P<sub>J</sub> = &rho; &middot; a &middot; &Delta;v</span><span>t<sub>cr</sub> = 2L / a</span></div>
+  <p>A closure slower than 2L/a lets the reflected wave come back and cut the rise. The calculator then gives a rough estimate:</p>
+  <div class="formula"><span>&Delta;P &asymp; &Delta;P<sub>J</sub> &middot; (2L / a) / t<sub>c</sub></span></div>
+  <ul>
+    <li>K = 2.2 GPa, the bulk modulus of water; &rho; = 1000 kg/m&sup3;; g = 9.81 m/s&sup2;.</li>
+    <li>D: internal diameter, m. e: wall thickness, m. E: Young's modulus of the pipe material, Pa. L: pipe length, m. &Delta;v: the change of velocity, m/s. t<sub>c</sub>: the valve closure time, s.</li>
+  </ul>
+  <h3>Pipe materials in the calculator</h3>
+  <div style="overflow-x:auto"><table class="data"><tr><th>Material</th><th>Young's modulus E</th></tr><tr><td>Steel</td><td>207 GPa</td></tr><tr><td>Ductile iron</td><td>169 GPa</td></tr><tr><td>PVC-U</td><td>3 GPa</td></tr><tr><td>PE100</td><td>1.1 GPa</td></tr><tr><td>GRP</td><td>20 GPa</td></tr></table></div>
+  <p>Typical short-term values; plastics and GRP vary with the grade, the lay-up and the temperature, so use the supplier's figure when you have it.</p>
+  <h3>The limits of this calculator</h3>
+  <ul>
+    <li>One uniform pipe, with a tank or reservoir at the far end and the valve at the end that closes.</li>
+    <li>No friction: the line packing that adds to the surge in long lines is left out.</li>
+    <li>No column separation and no air: it does not check the low pressure, downstream of the valve or at high points, where the water can reach its vapour pressure.</li>
+    <li>The wave speed is the thin-wall formula for a pipe free to move along its axis (restraint factor 1). A pipe anchored along its length has a wave speed about 1 % higher in steel and up to about 10 % higher in plastic; for thick-walled plastic pipes, use the supplier's wave speed.</li>
+    <li>The slow-closure value is a rough estimate, not a design figure.</li>
+  </ul>
+  <p>For pump trips, networks, air vessels, air valves and column separation, use a transient model: the <a href="transient.html">Transient mode of Flowmax</a> solves the whole system by the method of characteristics.</p>
+</div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text">
+  <div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>A valve closing on a 200 mm steel line.</h2></div>
+  <p>A steel line of 200 mm internal diameter and 8 mm wall (E = 207 GPa), 1,000 m long from the tank to the valve, carries 150 m&sup3;/h of water. The valve closes in 1 s. These are the calculator's starting values.</p>
+  <div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Velocity change</td><td>&Delta;v = (150 / 3600) / (&pi; &times; 0.200&sup2; / 4)</td><td><b>1.33 m/s</b></td></tr><tr><td>Wave speed</td><td>a = &radic;( (2.2&times;10<sup>9</sup> / 1000) / (1 + 2.2&times;10<sup>9</sup> &times; 0.200 / (207&times;10<sup>9</sup> &times; 0.008)) ) = &radic;(2.2&times;10<sup>6</sup> / 1.2657)</td><td><b>1,318 m/s</b></td></tr><tr><td>Critical time</td><td>2L/a = 2 &times; 1000 / 1318.4</td><td><b>1.52 s</b></td></tr><tr><td>Joukowsky head rise</td><td>&Delta;H = 1318.4 &times; 1.3263 / 9.81</td><td><b>178.2 m</b></td></tr><tr><td>Joukowsky pressure rise</td><td>&Delta;P<sub>J</sub> = 1000 &times; 1318.4 &times; 1.3263</td><td><b>17.49 bar</b></td></tr><tr><td>Closure in 1 s</td><td>1 s &le; 1.52 s: a fast closure</td><td>the full 17.49 bar</td></tr><tr><td>The same valve closing in 10 s</td><td>10 s &gt; 1.52 s: 17.49 &times; 1.517 / 10</td><td>about 2.65 bar, a rough estimate</td></tr></table></div>
+  <p>Closing in 1 s, the valve sees 17.49 bar on top of its operating pressure, and the pipe on the other side of it sees the same fall. Closing in 10 s, the rough estimate is 2.65 bar; how much of the flow the valve stops at the end of its stroke decides the real figure.</p>
+</div></div></section>
+<section class="pale"><div class="wrap">
+  <div class="center"><span class="label">Questions</span><h2>Water hammer and the Joukowsky equation.</h2></div>
+  <div class="faq2"><div class="feature"><h3>What is the Joukowsky equation?</h3><p>&Delta;P = &rho; &middot; a &middot; &Delta;v: the pressure rise when the flow in a pipe is changed faster than the pressure wave can travel to the far end and back, in 2L/a. For a simple pipe without friction or column separation it is the largest rise a valve closure can make.</p></div><div class="feature"><h3>What wave speed should I use?</h3><p>The calculator works it out from the stiffness of the water and of the pipe. Steel and ductile iron lines give about 1,000 to 1,300 m/s, plastic pipes a few hundred metres a second. A little free air in the water lowers it a lot; when the pipe supplier gives a wave speed, use it.</p></div><div class="feature"><h3>Is the surge added to the operating pressure?</h3><p>Yes. Upstream of a closing valve the pressure rises by &Delta;P above the steady pressure; downstream of it, it falls by the same amount. Where the pressure falls to the vapour pressure the water column separates, and when it rejoins the pressure can rise above the Joukowsky value. This calculator does not model it.</p></div><div class="feature"><h3>When do I need a full transient analysis?</h3><p>For pump trips and starts, networks with branches, long lines where friction matters, air valves, air vessels, surge tanks and relief valves, and wherever the pressure can fall to the vapour pressure. These need the method of characteristics on the whole system, as in the <a href="transient.html">Transient mode of Flowmax</a>.</p></div></div>
+</div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var K = 2.2e9, EX = {"q": 150, "d": 200, "t": 8, "mat": "steel", "E": 207, "l": 1000, "tc": 1, "tc2": 10}, MAT = {"steel": 207, "di": 169, "pvc": 3.0, "pe": 1.1, "grp": 20}, form = el('jk-form'), ids = ['jk-dvo', 'jk-a', 'jk-dh', 'jk-dp', 'jk-tcr', 'jk-est'];
+  function run() {
+    var byFlow = el('jk-by-q').checked;
+    el('jk-q-f').hidden = !byFlow; el('jk-dv-f').hidden = byFlow;
+    var d = val('jk-d'), t = val('jk-t'), E = val('jk-e'), l = val('jk-l'), tc = val('jk-tc'), D = d / 1000, e = t / 1000;
+    var dv = byFlow ? flow(val('jk-q'), el('jk-qu').value) / (Math.PI * D * D / 4) : Math.abs(val('jk-dv'));
+    if (!(d > 0 && t > 0 && E > 0 && l > 0 && tc >= 0 && dv > 0)) {
+      blank(ids);
+      el('jk-est-l').textContent = 'Surge for this closure time';
+      say('jk-msg', 'info', 'Enter the flow or the velocity change, the diameter, the wall thickness, the modulus and the length, all greater than zero, and a closure time of zero or more.');
+      return;
+    }
+    var a = Math.sqrt((K / RHO) / (1 + K * D / (E * 1e9 * e)));
+    var dh = a * dv / G, dp = RHO * a * dv, tcr = 2 * l / a;
+    put('jk-dvo', dv); put('jk-a', a); put('jk-dh', dh); put('jk-dp', dp / 1e5); put('jk-tcr', tcr);
+    if (tc <= tcr) {
+      put('jk-est', dp / 1e5);
+      el('jk-est-l').textContent = 'Surge for this closure time: the full Joukowsky rise';
+      say('jk-msg', 'warn', '<b>Fast closure: full Joukowsky surge.</b> The valve closes in ' + plain(tc) + ' s, within 2L/a = ' + fmt(tcr) + ' s: the whole rise of ' + fmt(dp / 1e5) + ' bar (' + fmt(dh) + ' m) comes on top of the operating pressure at the valve.');
+    } else {
+      var r = dp * tcr / tc;
+      put('jk-est', r / 1e5);
+      el('jk-est-l').textContent = 'Surge for this closure time: rough estimate';
+      say('jk-msg', 'info', '<b>Slow closure: surge lower than Joukowsky.</b> The valve closes in ' + plain(tc) + ' s, longer than 2L/a = ' + fmt(tcr) + ' s. Rough estimate: &Delta;P &asymp; &Delta;P<sub>J</sub> &middot; (2L/a) / t<sub>c</sub> = ' + fmt(r / 1e5) + ' bar (' + fmt(r / (RHO * G)) + ' m). It takes the flow as falling evenly over the stroke, but most valves stop most of the flow in the last part of their stroke, so the real surge can be much higher: for design, use the full Joukowsky value or a transient model.');
+    }
+  }
+  el('jk-mat').addEventListener('change', function () { var m = MAT[el('jk-mat').value]; if (m) el('jk-e').value = m; });
+  el('jk-e').addEventListener('input', function () { var m = MAT[el('jk-mat').value]; if (m && Number(el('jk-e').value) !== m) el('jk-mat').value = 'custom'; });
+  swapUnit(el('jk-q'), el('jk-qu'));
+  live(form, run);
+  el('jk-ex').addEventListener('click', function () {
+    el('jk-by-q').checked = true; el('jk-q').value = EX.q; setUnit(el('jk-qu'), 'm3h'); el('jk-mat').value = EX.mat; el('jk-e').value = EX.E;
+    el('jk-d').value = EX.d; el('jk-t').value = EX.t; el('jk-l').value = EX.l; el('jk-tc').value = EX.tc;
+    run();
+  });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611261842"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

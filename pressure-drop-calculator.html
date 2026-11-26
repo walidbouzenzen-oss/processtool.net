@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe pressure drop calculator (Hazen-Williams) | Flowmax</title>
+<meta name="description" content="Free Hazen-Williams calculator for water pipes: velocity, head loss and pressure drop in bar and kPa from flow, diameter, length and C-factor.">
+<link rel="canonical" href="https://processtool.net/pressure-drop-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Pipe pressure drop calculator (Hazen-Williams) | Flowmax">
+<meta property="og:description" content="Free Hazen-Williams calculator for water pipes: velocity, head loss and pressure drop in bar and kPa from flow, diameter, length and C-factor.">
+<meta property="og:url" content="https://processtool.net/pressure-drop-calculator">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611261842">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pipe pressure drop calculator (Hazen-Williams)","url":"https://processtool.net/pressure-drop-calculator","description":"Free Hazen-Williams calculator for water pipes: velocity, head loss and pressure drop in bar and kPa from flow, diameter, length and C-factor.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>Pipe pressure drop calculator (Hazen-Williams)</h1><p>The friction head loss and the pressure drop of water in a pipe, by the Hazen-Williams formula: give the flow, the internal diameter, the length and the C-factor. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="hw-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your pipe</h2>
+      <div class="f"><label for="hw-q">FLOW OF WATER</label><div class="pair"><input id="hw-q" type="number" inputmode="decimal" step="any" min="0" value="100"><select id="hw-qu" aria-label="Flow unit"><option value="m3h" selected>m&sup3;/h</option><option value="lmin">L/min</option></select></div></div>
+      <div class="f"><label for="hw-d">INTERNAL DIAMETER <span class="u">mm</span></label><input id="hw-d" type="number" inputmode="decimal" step="any" min="0" value="150"></div>
+      <div class="f"><label for="hw-l">PIPE LENGTH <span class="u">m</span></label><input id="hw-l" type="number" inputmode="decimal" step="any" min="0" value="500"><small>Add the equivalent length of the fittings and valves, if any.</small></div>
+      <div class="f"><label for="hw-c">PIPE AND C-FACTOR</label><select id="hw-c"><option value="120" selected>New steel, C = 120</option><option value="100">Used steel, C = 100</option><option value="140">Cement-lined ductile iron, C = 140</option><option value="150">PE or PVC, C = 150</option><option value="custom">Custom C-factor</option></select></div>
+      <div class="f" id="hw-cc-f" hidden><label for="hw-cc">CUSTOM C-FACTOR</label><input id="hw-cc" type="number" inputmode="decimal" step="any" min="0" value="130"></div>
+      <div class="f"><label for="hw-z">ELEVATION CHANGE <span class="u">m, optional</span></label><input id="hw-z" type="number" inputmode="decimal" step="any" value="10"><small>Outlet minus inlet: positive when the line rises, negative when it falls.</small></div>
+      <button class="btn line" type="button" id="hw-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="res"><span>Velocity v</span><b><span id="hw-v">&ndash;</span><i>m/s</i></b></div>
+      <div class="res"><span>Friction head loss h<sub>f</sub><span class="x">per 100 m: <span id="hw-h100">&ndash;</span> m</span></span><b><span id="hw-hf">&ndash;</span><i>m</i></b></div>
+      <div class="res main"><span>Pressure drop &Delta;P<span class="x">friction <span id="hw-fbar">&ndash;</span> bar, elevation <span id="hw-zbar">&ndash;</span> bar</span></span><b><span id="hw-bar">&ndash;</span><i>bar</i></b></div>
+      <div class="res"><span>Pressure drop in kPa</span><b><span id="hw-kpa">&ndash;</span><i>kPa</i></b></div>
+      <div class="msg" id="hw-msg" role="status"></div>
+      <p class="private">Water at 1000 kg/m&sup3;, g = 9.81 m/s&sup2;. The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text">
+  <div class="center" style="margin-bottom:10px"><span class="label">The formula</span><h2>How the pressure drop is calculated.</h2></div>
+  <p>The Hazen-Williams formula gives the friction head loss of water flowing full in a pipe. In SI units:</p>
+  <div class="formula"><span>h<sub>f</sub> = 10.67 &middot; L &middot; Q<sup>1.852</sup>&nbsp;</span><span>/ (C<sup>1.852</sup> &middot; D<sup>4.87</sup>)</span></div>
+  <div class="formula"><span>&Delta;P = &rho; &middot; g &middot; (h<sub>f</sub> + &Delta;z)</span></div>
+  <ul>
+    <li>h<sub>f</sub>: friction head loss, m of water. L: pipe length, m. Q: flow, m&sup3;/s. D: internal diameter, m. C: the Hazen-Williams C-factor, without unit.</li>
+    <li>&Delta;z: outlet elevation minus inlet elevation, m. &rho; = 1000 kg/m&sup3;, g = 9.81 m/s&sup2;, &Delta;P in Pa (1 bar = 100 kPa).</li>
+    <li>The velocity is v = Q / A, with the flow area A = &pi; D&sup2; / 4.</li>
+  </ul>
+  <h3>C-factors in the calculator</h3>
+  <div style="overflow-x:auto"><table class="data"><tr><th>Pipe</th><th>C</th></tr><tr><td>New steel</td><td>120</td></tr><tr><td>Used steel</td><td>100</td></tr><tr><td>Cement-lined ductile iron</td><td>140</td></tr><tr><td>PE or PVC</td><td>150</td></tr></table></div>
+  <p>A higher C is a smoother pipe and a smaller loss, and C falls as a pipe ages. Fire protection codes such as NFPA 13 give their own table, and the project specification has the last word: choose Custom to enter its value.</p>
+  <h3>Where the formula holds</h3>
+  <ul>
+    <li>Water at ordinary temperatures, roughly 5 to 30 &deg;C, in turbulent flow. For other liquids, hot water, viscous fluids or gas, use the Darcy-Weisbach equation.</li>
+    <li>Straight pipe only: elbows, tees and valves add their own loss. Add their equivalent length to L, or give each its K-factor in a network model.</li>
+    <li>One pipe, one flow. In a network the flow splits between the branches, and the pressure drop of each branch depends on all the others.</li>
+  </ul>
+  <p>A valve on this line that can close fast? Check the surge with the <a href="surge-pressure-calculator.html">water hammer calculator</a>.</p>
+</div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text">
+  <div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>100 m&sup3;/h in a 150 mm steel line.</h2></div>
+  <p>100 m&sup3;/h of water in a new steel line (C = 120) of 150 mm internal diameter and 500 m, rising 10 m from the inlet to the outlet. These are the calculator's starting values.</p>
+  <div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Flow</td><td>Q = 100 / 3600</td><td>0.02778 m&sup3;/s</td></tr><tr><td>Flow area</td><td>A = &pi; &times; 0.150&sup2; / 4</td><td>0.01767 m&sup2;</td></tr><tr><td>Velocity</td><td>v = 0.02778 / 0.01767</td><td><b>1.57 m/s</b></td></tr><tr><td>Friction head loss</td><td>h<sub>f</sub> = 10.67 &times; 500 &times; 0.02778<sup>1.852</sup> / (120<sup>1.852</sup> &times; 0.150<sup>4.87</sup>)</td><td><b>10.15 m</b>, 2.03 m per 100 m</td></tr><tr><td>Friction pressure drop</td><td>1000 &times; 9.81 &times; 10.15</td><td>0.996 bar</td></tr><tr><td>Elevation</td><td>1000 &times; 9.81 &times; 10</td><td>0.981 bar</td></tr><tr><td>Pressure drop</td><td>&Delta;P = 1000 &times; 9.81 &times; (10.15 + 10)</td><td><b>1.98 bar</b> = 197.7 kPa</td></tr></table></div>
+  <p>The line needs 1.98 bar more at its inlet than at its outlet: 0.996 bar for friction and 0.981 bar to lift the water 10 m. At 1.57 m/s the velocity is within the usual range for water.</p>
+</div></div></section>
+<section class="pale"><div class="wrap">
+  <div class="center"><span class="label">Questions</span><h2>Pressure drop by Hazen-Williams.</h2></div>
+  <div class="faq2"><div class="feature"><h3>Which C-factor should I use?</h3><p>The one your project specification gives. As a guide: about 120 for new steel, 100 for steel after years of service, 140 for cement-lined ductile iron and 150 for PE and PVC. Fire protection codes such as NFPA 13 have their own table, with 120 for black steel in wet systems and 100 in dry systems.</p></div><div class="feature"><h3>Can I use it for fire water?</h3><p>Yes. Hazen-Williams is the friction formula of fire water calculations to NFPA 13, 15 and 24. The codes write it with an exponent of 1.85 and their own units; the two forms agree within about 1 %. For the worked example the codes' SI form gives 0.993 bar of friction, against 0.996 bar here.</p></div><div class="feature"><h3>Does it include fittings and valves?</h3><p>No, only the straight pipe. Add the equivalent length of each elbow, tee and valve to the pipe length, or model them with their K-factors.</p></div><div class="feature"><h3>Why is my result different from a Darcy-Weisbach calculation?</h3><p>Hazen-Williams is empirical: it was fitted to water at ordinary temperatures, and it keeps C fixed although the friction of a real pipe changes with the velocity and the diameter. Darcy-Weisbach with the Colebrook friction factor holds for any liquid and temperature. For water at usual velocities the two are close; for other fluids, hot water or very low or high velocities, use Darcy-Weisbach.</p></div></div>
+</div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var EX = {"q": 100, "d": 150, "l": 500, "c": 120, "z": 10}, form = el('hw-form'), ids = ['hw-v', 'hw-hf', 'hw-h100', 'hw-bar', 'hw-kpa', 'hw-fbar', 'hw-zbar'];
+  function run() {
+    var cs = el('hw-c').value, custom = cs === 'custom';
+    el('hw-cc-f').hidden = !custom;
+    var q = val('hw-q'), d = val('hw-d'), l = val('hw-l'), c = custom ? val('hw-cc') : Number(cs), z = val('hw-z');
+    if (!isFinite(z)) z = 0;
+    if (!(q > 0 && d > 0 && l > 0 && c > 0)) {
+      blank(ids);
+      say('hw-msg', 'info', 'Enter a flow, an internal diameter, a length and a C-factor greater than zero.');
+      return;
+    }
+    var Q = flow(q, el('hw-qu').value), D = d / 1000, v = Q / (Math.PI * D * D / 4);
+    var hf = 10.67 * l * Math.pow(Q, 1.852) / (Math.pow(c, 1.852) * Math.pow(D, 4.87));
+    var pf = RHO * G * hf, pz = RHO * G * z, p = pf + pz;
+    put('hw-v', v); put('hw-hf', hf); put('hw-h100', 100 * hf / l);
+    put('hw-bar', p / 1e5); put('hw-kpa', p / 1000); put('hw-fbar', pf / 1e5); put('hw-zbar', pz / 1e5);
+    var notes = [];
+    if (v > 3) notes.push('<b>Velocity above 3 m/s.</b> That is high for a water line in continuous service. Fire water lines are often allowed up to about 5 m/s: check your project specification.');
+    if (p < 0) notes.push('The pressure drop is negative: the line falls more than friction takes, so the outlet pressure is higher than the inlet pressure.');
+    say('hw-msg', v > 3 ? 'warn' : 'info', notes.join('<br>'));
+  }
+  swapUnit(el('hw-q'), el('hw-qu'));
+  live(form, run);
+  el('hw-ex').addEventListener('click', function () {
+    el('hw-q').value = EX.q; setUnit(el('hw-qu'), 'm3h'); el('hw-d').value = EX.d; el('hw-l').value = EX.l; el('hw-c').value = String(EX.c); el('hw-z').value = EX.z;
+    run();
+  });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611261842"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
