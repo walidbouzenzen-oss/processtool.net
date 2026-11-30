@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kv to Cv converter, Cv to Kv | Flowmax</title>
+<meta name="description" content="Free Kv to Cv and Cv to Kv converter for valves, with the UK Cv, the SI Av and the loss coefficient K of the valve in its pipe. Formula and table.">
+<link rel="canonical" href="https://processtool.net/kv-cv-converter">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Kv to Cv converter, Cv to Kv | Flowmax">
+<meta property="og:description" content="Free Kv to Cv and Cv to Kv converter for valves, with the UK Cv, the SI Av and the loss coefficient K of the valve in its pipe. Formula and table.">
+<meta property="og:url" content="https://processtool.net/kv-cv-converter">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611301752">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kv to Cv converter","url":"https://processtool.net/kv-cv-converter","description":"Free Kv to Cv and Cv to Kv converter for valves, with the UK Cv, the SI Av and the loss coefficient K of the valve in its pipe. Formula and table.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+<style>
+.calc .sketch { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; padding: 6px; }
+.calc .sketch svg { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; }
+.calc [hidden] { display: none !important; }
+.calc-text table.data.num td { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>Kv to Cv converter</h1><p>Convert a valve coefficient between Kv (m&sup3;/h, bar), Cv (US gpm, psi), the UK Cv and the SI Av, and get the loss coefficient K in its pipe. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="c-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your valve coefficient</h2>
+      <div class="f"><label for="kc-v">COEFFICIENT</label><div class="pair"><input id="kc-v" type="number" inputmode="decimal" step="any" min="0" value="100"><select id="kc-u" aria-label="Which coefficient"><option value="kv" selected>Kv</option><option value="cv">Cv (US)</option><option value="uk">Cv (UK)</option><option value="av">Av (m&sup2;)</option></select></div><small>Changing the unit converts the number you typed: the valve stays the same.</small></div>
+      <div class="f"><label for="kc-d">INTERNAL DIAMETER OF THE PIPE <span class="u">mm, optional</span></label><input id="kc-d" type="number" inputmode="decimal" step="any" min="0" value="100"><small>Used for the loss coefficient K only.</small></div>
+      <button class="btn line" type="button" id="c-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="res main"><span>Cv (US)</span><b><span id="kc-cv">&ndash;</span><i>US gpm, psi</i></b></div>
+      <div class="res main"><span>Kv</span><b><span id="kc-kv">&ndash;</span><i>m&sup3;/h, bar</i></b></div>
+      <div class="res"><span>Cv (UK)</span><b><span id="kc-uk">&ndash;</span><i>UK gpm, psi</i></b></div>
+      <div class="res"><span>Av</span><b><span id="kc-av">&ndash;</span><i>m&sup2;</i></b></div>
+      <div class="res"><span>Loss coefficient K in the pipe</span><b><span id="kc-k">&ndash;</span><i></i></b></div>
+
+      <div class="msg" id="c-msg" role="status"></div>
+      <p class="private">The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">The formulas</span><h2>How Kv and Cv compare.</h2></div>
+  <p>Kv is the flow of water in m&sup3;/h that takes 1 bar across the valve. Cv is the flow in US gallons a minute that takes 1 psi. They describe the same valve in two sets of units:</p>
+  <div class="formula multi"><span>Cv = 1.1561 &middot; Kv</span><span>Kv = 0.8650 &middot; Cv</span></div>
+  <div class="formula multi"><span>Q = Kv &middot; &radic;(&Delta;P / SG)</span><span>K = 0.0016 &middot; D&#8308; / Kv&sup2;</span></div>
+  <ul><li>Q in m&sup3;/h, &Delta;P in bar, SG the density relative to water, D in mm.</li>
+  <li>Where it comes from: 1 US gpm = 0.227125 m&sup3;/h and 1 psi = 0.0689476 bar, so Kv / Cv = 0.227125 / &radic;0.0689476 = 0.8650.</li>
+  <li>Av is the SI coefficient, in m&sup2;: Av = Kv / 36 000, with water at 1000 kg/m&sup3;.</li>
+  <li>K is the loss coefficient of the valve in a pipe of internal diameter D: &Delta;P = K &middot; &rho; v&sup2; / 2.</li></ul>
+  <h3>Kv to Cv table</h3>
+  <div style="overflow-x:auto"><table class="data num"><tr><th>Kv</th><th>Cv (US)</th></tr><tr><td>1</td><td>1.16</td></tr><tr><td>2.5</td><td>2.89</td></tr><tr><td>4</td><td>4.62</td></tr><tr><td>6.3</td><td>7.28</td></tr><tr><td>10</td><td>11.56</td></tr><tr><td>16</td><td>18.50</td></tr><tr><td>25</td><td>28.90</td></tr><tr><td>40</td><td>46.24</td></tr><tr><td>63</td><td>72.83</td></tr><tr><td>100</td><td>115.6</td></tr><tr><td>160</td><td>185.0</td></tr><tr><td>250</td><td>289.0</td></tr><tr><td>400</td><td>462.4</td></tr><tr><td>630</td><td>728.3</td></tr><tr><td>1000</td><td>1,156</td></tr></table></div>
+  <p>Sizing a valve? Use the <a href="control-valve-cv-calculator.html">control valve Cv calculator</a>. Starting from a plate or a hole? <a href="orifice-cv-converter.html">Orifice to Cv</a>.</p></div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>A valve of Kv 100 in a 100 mm pipe.</h2></div><p>These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Cv (US)</td><td>100 / 0.86498</td><td><b>115.6</b></td></tr><tr><td>Cv (UK)</td><td>115.6 / 1.20095</td><td>96.27</td></tr><tr><td>Av</td><td>100 / 36 000</td><td>2.778 &times; 10<sup>&minus;3</sup> m&sup2;</td></tr><tr><td>Loss coefficient in the pipe</td><td>0.001599 &times; 100&#8308; / 100&sup2;</td><td><b>15.99</b></td></tr></table></div><p>With 100 m&sup3;/h of water this valve takes 1 bar; with 50 m&sup3;/h, 0.25 bar.</p></div></div></section>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Kv and Cv, in short.</h2></div><div class="faq2"><div class="feature"><h3>Is Cv the same as Kv?</h3><p>They describe the same thing in different units, so the numbers differ: the Cv of a valve is 1.156 times its Kv.</p></div><div class="feature"><h3>What is the UK Cv?</h3><p>Some older British data uses the imperial gallon. That number is about 0.83 times the US Cv, so check which one your sheet uses.</p></div><div class="feature"><h3>Does the conversion hold for gas?</h3><p>Yes, between Kv and Cv. But the flow of a gas through the valve needs the gas sizing formulas, not Q = Kv &radic;(&Delta;P / SG).</p></div><div class="feature"><h3>What is the loss coefficient K for?</h3><p>It puts the valve into a pipe calculation, beside the elbows and the tees. It belongs to one pipe diameter: the same valve in a larger pipe has a larger K.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var KV_CV = 0.8649776554416778, K_US = 14.416294257361296, K_KV = 1000 / 60, P_ATM = 1.01325;
+  function show(id, on) { el(id).hidden = !on; }
+  function swap(inp, sel, f) {   // f : unit -> factor to one common unit ; the quantity stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var x = Number(inp.value);
+      if (inp.value !== '' && isFinite(x) && sel.value !== sel.dataset.last) inp.value = Number((x * f[sel.dataset.last] / f[sel.value]).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  var FU = { m3h: 1, lmin: 0.06, gpm: 0.2271247070 }, PU = { bar: 1, psi: 0.0689475729 };
+  function psat(t) {   // bar abs, t in deg C : IAPWS-IF97, region 4
+    var T = t + 273.15, th = T - 0.23855557567849 / (T - 650.17534844798);
+    var A = th * th + 1167.0521452767 * th - 724213.16703206, B = -17.073846940092 * th * th + 12020.82470247 * th - 3232555.0322333;
+    var C = 14.91510861353 * th * th - 4823.2657361591 * th + 405113.40542057;
+    return 10 * Math.pow(2 * C / (-B + Math.sqrt(B * B - 4 * A * C)), 4);
+  }
+  function rhow(t) {   // kg/m3 : Kell (1975), 0 to 150 deg C
+    return (999.83952 + 16.945176 * t - 7.9870401e-3 * t * t - 46.170461e-6 * t * t * t + 105.56302e-9 * Math.pow(t, 4) - 280.54253e-12 * Math.pow(t, 5)) / (1 + 16.87985e-3 * t);
+  }
+  function muw(t) { return 2.414e-5 * Math.pow(10, 247.8 / (t + 133.15)); }   // Pa.s
+
+  var EX = {"v": 100, "u": "kv", "d": 100}, ids = ['kc-kv', 'kc-cv', 'kc-uk', 'kc-av', 'kc-k'], F = { kv: 1, cv: KV_CV, uk: KV_CV * 1.2009499255, av: 36000 };
+  function run() {
+    var x = val('kc-v'), d = val('kc-d');
+    if (!(x > 0)) { blank(ids); say('c-msg', 'info', 'Enter a coefficient greater than zero.'); return; }
+    var kv = x * F[el('kc-u').value];
+    put('kc-kv', kv); put('kc-cv', kv / F.cv); put('kc-uk', kv / F.uk);
+    el('kc-av').textContent = (kv / F.av).toExponential(3);
+    if (d > 0) put('kc-k', 0.001598875912976476 * Math.pow(d, 4) / (kv * kv)); else blank(['kc-k']);
+    say('c-msg', 'info', '');
+  }
+  swap(el('kc-v'), el('kc-u'), F);
+  live(el('c-form'), run);
+  el('c-ex').addEventListener('click', function () { el('kc-v').value = EX.v; setUnit(el('kc-u'), EX.u); el('kc-d').value = EX.d; run(); });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611301752"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

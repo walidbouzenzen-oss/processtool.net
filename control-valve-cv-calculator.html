@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control valve Cv calculator for liquids | Flowmax</title>
+<meta name="description" content="Free control valve Cv calculator for liquids: Cv and Kv from the flow and pressures, choked flow limit, valve opening and cavitation warning.">
+<link rel="canonical" href="https://processtool.net/control-valve-cv-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Control valve Cv calculator for liquids | Flowmax">
+<meta property="og:description" content="Free control valve Cv calculator for liquids: Cv and Kv from the flow and pressures, choked flow limit, valve opening and cavitation warning.">
+<meta property="og:url" content="https://processtool.net/control-valve-cv-calculator">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611301752">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Control valve Cv calculator (liquid)","url":"https://processtool.net/control-valve-cv-calculator","description":"Free control valve Cv calculator for liquids: Cv and Kv from the flow and pressures, choked flow limit, valve opening and cavitation warning.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+<style>
+.calc .sketch { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; padding: 6px; }
+.calc .sketch svg { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; }
+.calc [hidden] { display: none !important; }
+.calc-text table.data.num td { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>Control valve Cv calculator (liquid)</h1><p>The Cv and Kv a control valve needs for a liquid, from the flow and the pressures, with the choked flow limit and the opening of the valve you have. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="c-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your valve and liquid</h2>
+      <div class="f"><label for="vc-find">FIND</label><select id="vc-find"><option value="cv" selected>The Cv for a flow</option><option value="q">The flow for a Cv</option></select></div>
+      <div class="f" id="vc-c-f" hidden><label for="vc-c">Cv OF THE VALVE AT ITS OPENING <span class="u">US</span></label><input id="vc-c" type="number" inputmode="decimal" step="any" min="0" value="50"></div>
+      <div class="f2"><div class="f" id="vc-q-f"><label for="vc-q">FLOW</label><input id="vc-q" type="number" inputmode="decimal" step="any" min="0" value="80"></div><div class="f"><label for="vc-qu">FLOW UNIT</label><select id="vc-qu"><option value="m3h" selected>m&sup3;/h</option><option value="lmin">L/min</option><option value="gpm">US gpm</option></select></div></div>
+      <div class="f2"><div class="f"><label for="vc-p1">INLET PRESSURE P1 <span class="u">barg</span></label><input id="vc-p1" type="number" inputmode="decimal" step="any"  value="6"></div><div class="f"><label for="vc-p2">OUTLET PRESSURE P2 <span class="u">barg</span></label><input id="vc-p2" type="number" inputmode="decimal" step="any"  value="4.5"></div></div>
+      <div class="f"><label for="vc-liq">LIQUID</label><select id="vc-liq"><option value="w" selected>Water</option><option value="o">Other liquid</option></select></div>
+      <div class="f" id="vc-t-f"><label for="vc-t">WATER TEMPERATURE <span class="u">&deg;C, 0 to 150</span></label><input id="vc-t" type="number" inputmode="decimal" step="any"  value="20"></div>
+      <div id="vc-o-f" hidden><div class="f2"><div class="f"><label for="vc-sg">SPECIFIC GRAVITY</label><input id="vc-sg" type="number" inputmode="decimal" step="any" min="0" value="0.85"></div><div class="f"><label for="vc-pv">VAPOUR PRESSURE <span class="u">bar abs</span></label><input id="vc-pv" type="number" inputmode="decimal" step="any" min="0" value="0.3"></div><div class="f"><label for="vc-pc">CRITICAL PRESSURE <span class="u">bar abs</span></label><input id="vc-pc" type="number" inputmode="decimal" step="any" min="0" value="30"></div></div></div>
+      <div class="f"><label for="vc-fl">PRESSURE RECOVERY FACTOR F<sub>L</sub></label><input id="vc-fl" type="number" inputmode="decimal" step="any" min="0" value="0.9"><small>Take the maker's value. As a guide, 0.8 to 0.9 for a globe valve and 0.6 to 0.7 for a segmented ball valve.</small></div>
+      <div class="f2" id="vc-r-f"><div class="f"><label for="vc-cvr">RATED Cv OF YOUR VALVE <span class="u">optional</span></label><input id="vc-cvr" type="number" inputmode="decimal" step="any" min="0" value="160"></div><div class="f"><label for="vc-ch">CHARACTERISTIC</label><select id="vc-ch"><option value="eq" selected>Equal %</option><option value="lin">Linear</option></select></div></div>
+      <button class="btn line" type="button" id="c-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="res main" id="vc-res-cv"><span>Cv required</span><b><span id="vc-cv">&ndash;</span><i>US</i></b></div>
+      <div class="res" id="vc-res-kv"><span>Kv required</span><b><span id="vc-kv">&ndash;</span><i>m&sup3;/h, bar</i></b></div>
+      <div class="res main" id="vc-res-q" hidden><span>Flow through the valve</span><b><span id="vc-q2">&ndash;</span><i id="vc-q2u">m&sup3;/h</i></b></div>
+      <div class="res" id="vc-res-op"><span>Opening of your valve</span><b><span id="vc-op">&ndash;</span><i>%</i></b></div>
+      <div class="res"><span>Pressure drop &Delta;P</span><b><span id="vc-dp">&ndash;</span><i>bar</i></b></div>
+      <div class="res"><span>Choked limit &Delta;P<sub>max</sub></span><b><span id="vc-dpm">&ndash;</span><i>bar</i></b></div>
+
+      <div class="msg" id="c-msg" role="status"></div>
+      <p class="private">The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">The formulas</span><h2>How the Cv is calculated.</h2></div>
+  <p>The liquid sizing formulas of IEC 60534-2-1, for turbulent flow:</p>
+  <div class="formula multi"><span>Kv = Q &middot; &radic;(SG / &Delta;P)</span><span>Cv = 1.156 &middot; Kv</span></div>
+  <div class="formula multi"><span>&Delta;P<sub>max</sub> = F<sub>L</sub>&sup2; &middot; (P1 &minus; F<sub>F</sub> &middot; P<sub>v</sub>)</span><span>F<sub>F</sub> = 0.96 &minus; 0.28 &middot; &radic;(P<sub>v</sub> / P<sub>c</sub>)</span></div>
+  <ul><li>Q in m&sup3;/h. SG: density relative to water at 15 &deg;C. P1: inlet pressure, P<sub>v</sub>: vapour pressure, P<sub>c</sub>: critical pressure, all absolute, in bar.</li>
+  <li>&Delta;P in the first formula is the smaller of P1 &minus; P2 and &Delta;P<sub>max</sub>. Above &Delta;P<sub>max</sub> the flow is choked: more pressure drop gives no more flow.</li>
+  <li>Opening of an equal percentage valve with rangeability 50: 1 + ln(Cv / rated Cv) / ln 50. Of a linear valve: Cv / rated Cv.</li>
+  <li>Gauge pressures are turned into absolute ones with 1.01325 bar.</li></ul>
+  <h3>The limits of this calculator</h3>
+  <ul><li>Turbulent flow and a valve of the line's size: no reducers (F<sub>P</sub> = 1) and no correction for a viscous liquid.</li><li>Liquids only. Gas and steam have their own formulas.</li><li>Cavitation noise and damage can start well below the choked limit: the maker's data decides.</li><li>The opening is an estimate from the ideal characteristic. The maker's table of Cv against travel is better.</li></ul>
+  <p>Only converting? Use the <a href="kv-cv-converter.html">Kv to Cv converter</a>.</p></div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>80 m&sup3;/h of water, from 6 to 4.5 barg.</h2></div><p>Water at 20 &deg;C through a globe valve with F<sub>L</sub> = 0.9, a rated Cv of 160 and an equal percentage characteristic. These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Pressure drop</td><td>6 &minus; 4.5</td><td>1.50 bar</td></tr><tr><td>Factor F<sub>F</sub></td><td>0.96 &minus; 0.28 &times; &radic;(0.0234 / 220.64)</td><td>0.9571</td></tr><tr><td>Choked limit</td><td>0.9&sup2; &times; (7.0133 &minus; 0.9571 &times; 0.0234)</td><td>5.66 bar: not choked</td></tr><tr><td>Kv required</td><td>80 &times; &radic;(0.9991 / 1.5)</td><td><b>65.29</b></td></tr><tr><td>Cv required</td><td>65.29 / 0.8650</td><td><b>75.48</b></td></tr><tr><td>Opening</td><td>1 + ln(75.48 / 160) / ln 50</td><td><b>80.80 %</b></td></tr></table></div><p>The valve works at about 81 % open in this case. Check the other flows of the system the same way.</p></div></div></section>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Control valve Cv, in short.</h2></div><div class="faq2"><div class="feature"><h3>What pressure drop should the valve have?</h3><p>Enough to control the flow. A common minimum for a liquid is about 0.7 bar (10 psi), and some specifications ask for a share of the friction of the line. Yours has the last word.</p></div><div class="feature"><h3>What is choked flow?</h3><p>Inside the valve the pressure falls below the outlet pressure. When it reaches the vapour pressure, vapour forms and the flow stops growing with the pressure drop. If the bubbles collapse downstream, the valve cavitates; if the outlet is below the vapour pressure, the liquid flashes.</p></div><div class="feature"><h3>Where do I find F<sub>L</sub>?</h3><p>In the maker's table, beside the Cv. It changes with the opening, so use the value at the opening you find. It only matters near the choked limit.</p></div><div class="feature"><h3>How does the rest of the line change the answer?</h3><p>P1 and P2 are not fixed: they move with the flow, through the pump curve and the friction of the line. The <a href="liquid.html">Liquid mode of Flowmax</a> solves the pump, the line and the valve together.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var KV_CV = 0.8649776554416778, K_US = 14.416294257361296, K_KV = 1000 / 60, P_ATM = 1.01325;
+  function show(id, on) { el(id).hidden = !on; }
+  function swap(inp, sel, f) {   // f : unit -> factor to one common unit ; the quantity stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var x = Number(inp.value);
+      if (inp.value !== '' && isFinite(x) && sel.value !== sel.dataset.last) inp.value = Number((x * f[sel.dataset.last] / f[sel.value]).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  var FU = { m3h: 1, lmin: 0.06, gpm: 0.2271247070 }, PU = { bar: 1, psi: 0.0689475729 };
+  function psat(t) {   // bar abs, t in deg C : IAPWS-IF97, region 4
+    var T = t + 273.15, th = T - 0.23855557567849 / (T - 650.17534844798);
+    var A = th * th + 1167.0521452767 * th - 724213.16703206, B = -17.073846940092 * th * th + 12020.82470247 * th - 3232555.0322333;
+    var C = 14.91510861353 * th * th - 4823.2657361591 * th + 405113.40542057;
+    return 10 * Math.pow(2 * C / (-B + Math.sqrt(B * B - 4 * A * C)), 4);
+  }
+  function rhow(t) {   // kg/m3 : Kell (1975), 0 to 150 deg C
+    return (999.83952 + 16.945176 * t - 7.9870401e-3 * t * t - 46.170461e-6 * t * t * t + 105.56302e-9 * Math.pow(t, 4) - 280.54253e-12 * Math.pow(t, 5)) / (1 + 16.87985e-3 * t);
+  }
+  function muw(t) { return 2.414e-5 * Math.pow(10, 247.8 / (t + 133.15)); }   // Pa.s
+
+  var EX = {"q": 80, "p1": 6, "p2": 4.5, "t": 20, "fl": 0.9, "cvr": 160}, ids = ['vc-cv', 'vc-kv', 'vc-q2', 'vc-dp', 'vc-dpm', 'vc-op'];
+  function run() {
+    var size = el('vc-find').value === 'cv', water = el('vc-liq').value === 'w';
+    show('vc-t-f', water); show('vc-o-f', !water); show('vc-q-f', size); show('vc-c-f', !size); show('vc-r-f', size);
+    show('vc-res-cv', size); show('vc-res-kv', size); show('vc-res-op', size); show('vc-res-q', !size);
+    var t = val('vc-t'), sg = water ? rhow(t) / 999.103 : val('vc-sg'), pv = water ? psat(t) : val('vc-pv'), pc = water ? 220.64 : val('vc-pc');
+    var p1 = val('vc-p1') + P_ATM, p2 = val('vc-p2') + P_ATM, fl = val('vc-fl'), dp = p1 - p2, fq = FU[el('vc-qu').value], q = val('vc-q') * fq;
+    el('vc-q2u').innerHTML = el('vc-qu').options[el('vc-qu').selectedIndex].innerHTML;
+    if (dp <= 0) { blank(ids); say('c-msg', 'info', 'The inlet pressure must be higher than the outlet pressure.'); return; }
+    if (!((!water || (t >= 0 && t <= 150)) && sg > 0 && pv >= 0 && pc > pv && p2 > 0 && dp > 0 && fl > 0 && fl <= 1 && (size ? q > 0 : val('vc-c') > 0))) {
+      blank(ids);
+      say('c-msg', 'info', 'Enter the flow or the Cv, both pressures, the liquid (water between 0 and 150 &deg;C; a vapour pressure below the critical pressure) and a recovery factor between 0 and 1.');
+      return;
+    }
+    if (p1 <= pv) { blank(ids); say('c-msg', 'warn', '<b>The liquid boils at the inlet pressure.</b> Liquid sizing does not apply.'); return; }
+    var ff = 0.96 - 0.28 * Math.sqrt(pv / pc), dpm = fl * fl * (p1 - ff * pv), choked = dp >= dpm, root = Math.sqrt(Math.min(dp, dpm) / sg), msg = [], warn = false;
+    put('vc-dp', dp); put('vc-dpm', dpm);
+    if (size) {
+      var kv = q / root, cv = kv / KV_CV, r = val('vc-cvr');
+      put('vc-cv', cv); put('vc-kv', kv);
+      if (!(r > 0)) blank(['vc-op']);
+      else if (cv > r) { blank(['vc-op']); warn = true; msg.push('<b>The valve is too small.</b> It has Cv ' + plain(r) + ' fully open, and Cv ' + fmt(cv) + ' is needed.'); }
+      else {
+        var o = el('vc-ch').value === 'eq' ? Math.max(0, 1 + Math.log(cv / r) / Math.log(50)) : cv / r;
+        put('vc-op', o * 100);
+        if (o > 0.9) { warn = true; msg.push('<b>Almost fully open.</b> Little is left for control: many specifications keep the opening at maximum flow below 80 to 90 %.'); }
+        else if (o < 0.1) { warn = true; msg.push('<b>Almost closed.</b> The valve is large for this flow and will control badly.'); }
+      }
+    } else put('vc-q2', val('vc-c') * KV_CV * root / fq);
+    if (choked) {
+      warn = true;
+      msg.push((p2 < pv ? '<b>Choked flow, and the liquid flashes:</b> the outlet pressure is below the vapour pressure.' : '<b>Choked flow, with cavitation.</b>') + ' The sizing uses the choked limit of ' + fmt(dpm) + ' bar instead of ' + fmt(dp) + ' bar: a larger pressure drop passes no more flow. Check the valve and its trim with the maker.');
+    } else if (dp < 0.7) { warn = true; msg.push('<b>Less than 0.7 bar (10 psi) across the valve.</b> A common minimum for a liquid control valve: below it the valve has little control over the flow.'); }
+    say('c-msg', warn ? 'warn' : 'info', msg.join('<br>'));
+  }
+  swap(el('vc-q'), el('vc-qu'), FU);
+  live(el('c-form'), run);
+  el('c-ex').addEventListener('click', function () {
+    el('vc-find').value = 'cv'; el('vc-liq').value = 'w'; el('vc-ch').value = 'eq'; setUnit(el('vc-qu'), 'm3h');
+    ['q', 'p1', 'p2', 't', 'fl', 'cvr'].forEach(function (i) { el('vc-' + i).value = EX[i]; });
+    el('vc-c').value = 50;
+    run();
+  });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611301752"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

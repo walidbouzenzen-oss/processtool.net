@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPSH calculator with schematic | Flowmax</title>
+<meta name="description" content="Free NPSH available calculator with a live sketch of the suction: tank, level, vapour pressure, friction loss and margin over NPSH required.">
+<link rel="canonical" href="https://processtool.net/npsh-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="NPSH calculator with schematic | Flowmax">
+<meta property="og:description" content="Free NPSH available calculator with a live sketch of the suction: tank, level, vapour pressure, friction loss and margin over NPSH required.">
+<meta property="og:url" content="https://processtool.net/npsh-calculator">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611301752">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NPSH calculator with schematic","url":"https://processtool.net/npsh-calculator","description":"Free NPSH available calculator with a live sketch of the suction: tank, level, vapour pressure, friction loss and margin over NPSH required.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+<style>
+.calc .sketch { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; padding: 6px; }
+.calc .sketch svg { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; }
+.calc [hidden] { display: none !important; }
+.calc-text table.data.num td { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>NPSH calculator with schematic</h1><p>The NPSH available at a pump: the pressure on the liquid, its vapour pressure, the level and the suction line, with a sketch that follows your numbers. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="c-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your pump suction</h2>
+      <fieldset><legend>SUCTION TANK</legend><div class="radios"><label><input type="radio" name="np-tk" id="np-open" checked> Open to the air</label><label><input type="radio" name="np-tk" id="np-closed"> Closed vessel</label></div></fieldset>
+      <div class="f2"><div class="f"><label for="np-alt">SITE ALTITUDE <span class="u">m</span></label><input id="np-alt" type="number" inputmode="decimal" step="any"  value="0"></div><div class="f" id="np-pg-f" hidden><label for="np-pg">VESSEL PRESSURE <span class="u">barg</span></label><input id="np-pg" type="number" inputmode="decimal" step="any"  value="0"></div></div>
+      <div class="f"><label for="np-z">LIQUID LEVEL ABOVE THE PUMP z <span class="u">m</span></label><input id="np-z" type="number" inputmode="decimal" step="any"  value="2.5"><small>To the pump centreline, at the lowest liquid level. Negative when the pump is above the liquid (suction lift).</small></div>
+      <div class="f"><label for="np-liq">LIQUID</label><select id="np-liq"><option value="w" selected>Water</option><option value="o">Other liquid</option></select></div>
+      <div class="f" id="np-t-f"><label for="np-t">WATER TEMPERATURE <span class="u">&deg;C, 0 to 150</span></label><input id="np-t" type="number" inputmode="decimal" step="any"  value="40"></div>
+      <div id="np-o-f" hidden><div class="f2"><div class="f"><label for="np-rho">DENSITY <span class="u">kg/m&sup3;</span></label><input id="np-rho" type="number" inputmode="decimal" step="any" min="0" value="850"></div><div class="f"><label for="np-pv">VAPOUR PRESSURE <span class="u">bar abs</span></label><input id="np-pv" type="number" inputmode="decimal" step="any" min="0" value="0.3"></div></div></div>
+      <fieldset><legend>SUCTION LINE LOSS</legend><div class="radios"><label><input type="radio" name="np-ls" id="np-pipe" checked> Work it out</label><label><input type="radio" name="np-ls" id="np-known"> I know it</label></div></fieldset>
+      <div id="np-pipe-f"><div class="f2"><div class="f"><label for="np-q">FLOW <span class="u">m&sup3;/h</span></label><input id="np-q" type="number" inputmode="decimal" step="any" min="0" value="100"></div><div class="f"><label for="np-d">INTERNAL DIAMETER <span class="u">mm</span></label><input id="np-d" type="number" inputmode="decimal" step="any" min="0" value="150"></div><div class="f"><label for="np-l">LENGTH <span class="u">m</span></label><input id="np-l" type="number" inputmode="decimal" step="any" min="0" value="12"></div><div class="f"><label for="np-k">SUM OF THE FITTINGS' K</label><input id="np-k" type="number" inputmode="decimal" step="any" min="0" value="3.5"></div><div class="f"><label for="np-e">ROUGHNESS <span class="u">mm</span></label><input id="np-e" type="number" inputmode="decimal" step="any" min="0" value="0.05"></div><div id="np-mu-f" hidden><div class="f"><label for="np-mu">VISCOSITY <span class="u">cP</span></label><input id="np-mu" type="number" inputmode="decimal" step="any" min="0" value="1"></div></div></div></div>
+      <div class="f" id="np-hf-f" hidden><label for="np-hf">FRICTION LOSS h<sub>f</sub> <span class="u">m of liquid</span></label><input id="np-hf" type="number" inputmode="decimal" step="any" min="0" value="1"></div>
+      <div class="f"><label for="np-r">NPSH REQUIRED BY THE PUMP <span class="u">m, optional</span></label><input id="np-r" type="number" inputmode="decimal" step="any" min="0" value="4"><small>From the pump curve, at the same flow.</small></div>
+      <button class="btn line" type="button" id="c-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="sketch"><svg viewBox="0 0 480 346" role="img" aria-label="Sketch of the pump suction: the tank, its lowest level, the suction line and the pump, with the values of the calculation">
+<g id="np-flood">
+  <rect id="np-fl" x="24" y="130" width="140" height="160" fill="#cfe4f7"/><path d="M24 56 V290 H164 V56" fill="none" stroke="#0a3d74" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M164 264 H354" stroke="#0a3d74" stroke-width="5" fill="none"/>
+  <path d="M190 254 V274 L212 254 V274 Z" fill="#fff" stroke="#0a3d74" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g id="np-lift">
+  <rect id="np-ll" x="24" y="200" width="160" height="110" fill="#cfe4f7"/><path d="M24 150 V310 H184 V150" fill="none" stroke="#0a3d74" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M130 294 V110 H354" stroke="#0a3d74" stroke-width="5" fill="none" stroke-linejoin="round"/>
+</g>
+<path id="np-lev" d="" stroke="#0f6fc6" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+<path id="np-roof" d="" fill="#fff" stroke="#0a3d74" stroke-width="4"/>
+<path id="np-dim" d="" stroke="#c8412b" stroke-width="2" fill="none"/>
+<text id="np-s-z" x="286" y="150" text-anchor="end" font-size="17" font-weight="700" fill="#c8412b"></text>
+<text id="np-s-p" x="24" y="26" font-size="15" font-weight="600" fill="#33445a"></text>
+<text id="np-s-l" x="32" y="200" font-size="14" font-weight="600" fill="#0a3d74">lowest level</text>
+<text id="np-s-h" x="262" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#33445a"></text>
+<g id="np-pump"><path d="M380 -26 V-66 H452" stroke="#0a3d74" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M450 -74 L466 -66 L450 -58 Z" fill="#0a3d74"/><circle cx="380" cy="0" r="26" fill="#fff" stroke="#0a3d74" stroke-width="4"/><path d="M368 -15 L402 0 L368 15" fill="none" stroke="#0a3d74" stroke-width="3" stroke-linejoin="round"/>
+  <text x="380" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#062a52">NPSH available</text><text id="np-s-n" x="380" y="73" text-anchor="middle" font-size="21" font-weight="800" fill="#0f6fc6"></text></g>
+</svg></div>
+      <div class="res main"><span>NPSH available</span><b><span id="np-o-n">&ndash;</span><i>m</i></b></div>
+      <div class="res"><span>Margin over NPSH required<span class="x">ratio NPSHa / NPSHr: <span id="np-o-rt">&ndash;</span></span></span><b><span id="np-o-m">&ndash;</span><i>m</i></b></div>
+      <div class="res"><span>Pressure head at the surface<span class="x">surface <span id="np-o-ps">&ndash;</span> bar abs</span></span><b><span id="np-o-hp">&ndash;</span><i>m</i></b></div>
+      <div class="res"><span>Vapour pressure head<span class="x"><span id="np-o-pv">&ndash;</span> bar abs</span></span><b><span id="np-o-hv">&ndash;</span><i>m</i></b></div>
+      <div class="res"><span>Friction loss in the suction line<span class="x">velocity <span id="np-o-v">&ndash;</span> m/s</span></span><b><span id="np-o-hf">&ndash;</span><i>m</i></b></div>
+      <div class="res"><span>Pressure at the pump inlet</span><b><span id="np-o-pi">&ndash;</span><i>barg</i></b></div>
+
+      <div class="msg" id="c-msg" role="status"></div>
+      <p class="private">The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">The formulas</span><h2>How NPSH available is calculated.</h2></div>
+  <p>NPSH available is the head the liquid has at the pump inlet above its own vapour pressure:</p>
+  <div class="formula"><span>NPSHa = (p<sub>s</sub> &minus; p<sub>v</sub>) / (&rho; &middot; g)&nbsp;</span><span>+ z &minus; h<sub>f</sub></span></div>
+  <div class="formula"><span>h<sub>f</sub> = (f &middot; L / D + &Sigma;K) &middot; v&sup2; / 2g</span></div>
+  <ul>
+    <li>p<sub>s</sub>: absolute pressure on the liquid surface. In an open tank, the atmosphere at the site altitude; in a closed vessel, the atmosphere plus its gauge pressure.</li>
+    <li>p<sub>v</sub>: vapour pressure at the pumping temperature, absolute. For water, the IAPWS-IF97 saturation equation; the density is Kell's equation. &rho; in kg/m&sup3;, g = 9.81 m/s&sup2;.</li>
+    <li>z: the lowest liquid level minus the pump centreline, m. Positive when the liquid is above the pump (flooded suction), negative when it is below (suction lift).</li>
+    <li>h<sub>f</sub>: friction loss from the tank to the pump, with the Darcy friction factor f by Churchill's equation and the sum of the fittings' K, entrance, strainer and valves included.</li>
+  </ul>
+  <h3>The limits of this calculator</h3>
+  <ul><li>One suction line, one pump, steady flow. A reciprocating pump also needs its acceleration head, which is not included.</li><li>Pump NPSHr must come from the pump curve at the same flow.</li></ul>
+  <p>Sizing the line? Use the <a href="pressure-drop-calculator.html">pipe pressure drop calculator</a>.</p></div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>An open tank of warm water, 2.5 m above the pump.</h2></div><p>100 m&sup3;/h of water at 40 &deg;C from an open tank at sea level, with the lowest level 2.5 m above the pump. The suction line is 12 m of 150 mm internal diameter, roughness 0.05 mm, and the K of its fittings add up to 3.5. The pump needs 4 m. These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Water at 40 &deg;C</td><td>density and vapour pressure</td><td>992.2 kg/m&sup3;, 0.0738 bar abs</td></tr><tr><td>Velocity</td><td>v = (100 / 3600) / (&pi; &times; 0.150&sup2; / 4)</td><td>1.57 m/s</td></tr><tr><td>Friction factor</td><td>Re = 359,134</td><td>f = 0.0170</td></tr><tr><td>Friction loss</td><td>h<sub>f</sub> = (0.0170 &times; 12 / 0.150 + 3.5) &times; 1.5719&sup2; / (2 &times; 9.81)</td><td><b>0.612 m</b></td></tr><tr><td>Pressure head less vapour</td><td>(1.01325 &minus; 0.0738) &times; 10<sup>5</sup> / (992.2 &times; 9.81)</td><td>9.65 m</td></tr><tr><td>NPSH available</td><td>9.65 + 2.5 &minus; 0.612</td><td><b>11.54 m</b></td></tr><tr><td>Margin</td><td>11.54 &minus; 4</td><td><b>7.54 m</b></td></tr><tr><td>Pressure at the pump inlet</td><td>surface pressure + level &minus; friction &minus; velocity head</td><td>0.171 barg</td></tr></table></div><p>The same water at 90 &deg;C has a vapour pressure of 0.702 bar abs: type 90 in the calculator and see what is left.</p></div></div></section>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>NPSH, in short.</h2></div><div class="faq2"><div class="feature"><h3>What is the difference between NPSHa and NPSHr?</h3><p>NPSH available comes from your system: the tank, the liquid and the suction line. NPSH required comes from the pump: the head it needs at its inlet, read on its curve at the same flow. The first must stay above the second, with a margin.</p></div><div class="feature"><h3>What margin should I keep?</h3><p>The one your specification gives. Margins of 0.5 to 1 m above NPSHr are common, and some specifications use a ratio. NPSHr on a pump curve is usually the point where the head has already fallen by 3 %, so a pump running exactly at NPSHr is already cavitating.</p></div><div class="feature"><h3>Which case should I check?</h3><p>The lowest liquid level, the highest temperature and the highest flow. A lower level takes head away, warmer liquid has a higher vapour pressure, and the friction loss and NPSHr both grow with the flow.</p></div><div class="feature"><h3>Is the velocity head subtracted?</h3><p>No. NPSH is the total head at the pump inlet above the vapour pressure, so the velocity head stays in it. A pressure gauge at the inlet reads lower by the velocity head, which is why the inlet pressure is shown apart.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var KV_CV = 0.8649776554416778, K_US = 14.416294257361296, K_KV = 1000 / 60, P_ATM = 1.01325;
+  function show(id, on) { el(id).hidden = !on; }
+  function swap(inp, sel, f) {   // f : unit -> factor to one common unit ; the quantity stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var x = Number(inp.value);
+      if (inp.value !== '' && isFinite(x) && sel.value !== sel.dataset.last) inp.value = Number((x * f[sel.dataset.last] / f[sel.value]).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  var FU = { m3h: 1, lmin: 0.06, gpm: 0.2271247070 }, PU = { bar: 1, psi: 0.0689475729 };
+  function psat(t) {   // bar abs, t in deg C : IAPWS-IF97, region 4
+    var T = t + 273.15, th = T - 0.23855557567849 / (T - 650.17534844798);
+    var A = th * th + 1167.0521452767 * th - 724213.16703206, B = -17.073846940092 * th * th + 12020.82470247 * th - 3232555.0322333;
+    var C = 14.91510861353 * th * th - 4823.2657361591 * th + 405113.40542057;
+    return 10 * Math.pow(2 * C / (-B + Math.sqrt(B * B - 4 * A * C)), 4);
+  }
+  function rhow(t) {   // kg/m3 : Kell (1975), 0 to 150 deg C
+    return (999.83952 + 16.945176 * t - 7.9870401e-3 * t * t - 46.170461e-6 * t * t * t + 105.56302e-9 * Math.pow(t, 4) - 280.54253e-12 * Math.pow(t, 5)) / (1 + 16.87985e-3 * t);
+  }
+  function muw(t) { return 2.414e-5 * Math.pow(10, 247.8 / (t + 133.15)); }   // Pa.s
+
+  var EX = {"t": 40, "alt": 0, "pg": 0, "z": 2.5, "q": 100, "d": 150, "l": 12, "k": 3.5, "e": 0.05, "r": 4}, ids = ['np-o-n', 'np-o-m', 'np-o-rt', 'np-o-hp', 'np-o-ps', 'np-o-hv', 'np-o-pv', 'np-o-hf', 'np-o-v', 'np-o-pi'];
+  function draw(z, n, hf, ps, closed) {
+    var ok = isFinite(z), lift = ok && z < 0, py = lift ? 110 : 264, y = lift ? 170 + Math.min(-z, 8) / 8 * 100 : 264 - (z > 0 ? 34 + Math.min(z, 12) / 12 * 140 : 0);
+    el('np-flood').style.display = lift ? 'none' : ''; el('np-lift').style.display = lift ? '' : 'none';
+    var r = el(lift ? 'np-ll' : 'np-fl'); r.setAttribute('y', y); r.setAttribute('height', (lift ? 310 : 290) - y);
+    el('np-lev').setAttribute('d', 'M24 ' + y + ' H302'); el('np-pump').setAttribute('transform', 'translate(0 ' + py + ')');
+    el('np-roof').setAttribute('d', !closed ? '' : lift ? 'M24 150 Q104 126 184 150 Z' : 'M24 56 Q94 30 164 56 Z');
+    el('np-roof').setAttribute('fill', lift ? 'none' : '#fff');
+    el('np-dim').setAttribute('d', ok && z !== 0 ? 'M296 ' + y + ' V' + py + ' M290 ' + y + ' h12 M290 ' + py + ' h12' : '');
+    el('np-s-z').setAttribute('y', z === 0 ? py - 14 : (y + py) / 2 + 6); el('np-s-z').textContent = ok ? 'z = ' + plain(z) + ' m' : '';
+    el('np-s-p').setAttribute('y', lift ? 118 : 26); el('np-s-p').setAttribute('font-size', lift ? 13 : 15);
+    el('np-s-p').textContent = isFinite(ps) ? (closed ? (lift ? '' : 'Closed vessel, ') : (lift ? '' : 'Open tank, ')) + fmt(ps) + ' bar abs' : '';
+    el('np-s-l').setAttribute('y', y - 7);
+    el('np-s-h').setAttribute('y', lift ? 100 : 290); el('np-s-h').setAttribute('x', lift ? 240 : 282); el('np-s-h').textContent = isFinite(hf) ? 'friction ' + fmt(hf) + ' m' : '';
+    el('np-s-n').textContent = isFinite(n) ? fmt(n) + ' m' : '';
+    el('np-s-n').setAttribute('fill', n > 0 && !(val('np-r') > n) ? '#0f6fc6' : '#c8412b');
+  }
+  function run() {
+    var water = el('np-liq').value === 'w', closed = el('np-closed').checked, pipe = el('np-pipe').checked;
+    show('np-pg-f', closed); show('np-t-f', water); show('np-o-f', !water); show('np-pipe-f', pipe); show('np-hf-f', !pipe); show('np-mu-f', !water);
+    var t = val('np-t'), alt = val('np-alt'), z = val('np-z'), rho = water ? rhow(t) : val('np-rho'), pv = water ? psat(t) : val('np-pv'), mu = water ? muw(t) : val('np-mu') / 1000;
+    if (!isFinite(alt)) alt = 0;
+    var pa = P_ATM * Math.pow(1 - 2.25577e-5 * alt, 5.25588), ps = pa + (closed ? val('np-pg') : 0), q = val('np-q'), d = val('np-d') / 1000, v = NaN, hf;
+    if (pipe) {
+      var l = val('np-l'), k = val('np-k'), e = val('np-e');
+      if (!isFinite(k)) k = 0;
+      v = q / 3600 / (Math.PI * d * d / 4);
+      var Re = rho * v * d / mu, A = Math.pow(2.457 * Math.log(1 / (Math.pow(7 / Re, 0.9) + 0.27 * e / 1000 / d)), 16), B = Math.pow(37530 / Re, 16);
+      var f = 8 * Math.pow(Math.pow(8 / Re, 12) + 1 / Math.pow(A + B, 1.5), 1 / 12);
+      hf = (f * l / d + k) * v * v / 2 / G;
+      if (!(q > 0 && d > 0 && l >= 0 && k >= 0 && e >= 0)) hf = NaN;
+    } else hf = val('np-hf');
+    if ((water && !(t >= 0 && t <= 150)) || !(rho > 0 && pv >= 0 && ps >= 0 && hf >= 0) || !isFinite(z)) {
+      blank(ids); draw(z, NaN, NaN, NaN, closed);
+      say('c-msg', 'info', 'Enter the level, the liquid (water between 0 and 150 &deg;C) and the suction line: flow and diameter greater than zero, or a friction loss of zero or more.');
+      return;
+    }
+    var hp = ps * 1e5 / rho / G, hv = pv * 1e5 / rho / G, n = hp - hv + z - hf, r = val('np-r'), m = n - r;
+    var pin = pa > 0 ? ps + rho * G * (z - hf) / 1e5 - (pipe ? rho * v * v / 2e5 : 0) - pa : NaN;
+    put('np-o-n', n); put('np-o-hp', hp); put('np-o-ps', ps); put('np-o-hv', hv); put('np-o-pv', pv); put('np-o-hf', hf); put('np-o-v', v); put('np-o-pi', pin);
+    if (r > 0) { put('np-o-m', m); put('np-o-rt', n / r); } else blank(['np-o-m', 'np-o-rt']);
+    draw(z, n, hf, ps, closed);
+    if (ps < pv) say('c-msg', 'warn', '<b>The liquid boils.</b> The pressure at the surface is below the vapour pressure: check the temperature and the pressure.');
+    else if (n <= 0) say('c-msg', 'warn', '<b>No NPSH left.</b> The liquid vaporises before the pump. Raise the liquid level, shorten or enlarge the suction line, or cool the liquid.');
+    else if (r > 0 && m < 0) say('c-msg', 'warn', '<b>The pump cavitates.</b> NPSH available is ' + fmt(-m) + ' m below the NPSH required.');
+    else if (r > 0 && m < 0.5) say('c-msg', 'warn', '<b>Small margin.</b> Many specifications ask for at least 0.5 to 1 m above NPSH required: check yours.');
+    else say('c-msg', 'info', r > 0 ? 'NPSH available is ' + fmt(m) + ' m above the NPSH required.' : '');
+  }
+  live(el('c-form'), run);
+  el('c-ex').addEventListener('click', function () {
+    el('np-open').checked = true; el('np-pipe').checked = true; el('np-liq').value = 'w';
+    ['t', 'alt', 'pg', 'z', 'q', 'd', 'l', 'k', 'e', 'r'].forEach(function (i) { el('np-' + i).value = EX[i]; });
+    run();
+  });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611301752"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

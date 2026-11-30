@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nozzle and sprinkler K-factor calculator | Flowmax</title>
+<meta name="description" content="Free K-factor calculator for sprinklers and spray nozzles: find the flow, the pressure or the K-factor, in metric or US units, for one nozzle or many.">
+<link rel="canonical" href="https://processtool.net/nozzle-k-factor-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowmax by ProcessTool">
+<meta property="og:title" content="Nozzle and sprinkler K-factor calculator | Flowmax">
+<meta property="og:description" content="Free K-factor calculator for sprinklers and spray nozzles: find the flow, the pressure or the K-factor, in metric or US units, for one nozzle or many.">
+<meta property="og:url" content="https://processtool.net/nozzle-k-factor-calculator">
+<meta property="og:image" content="https://processtool.net/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=202611301752">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nozzle K-factor calculator","url":"https://processtool.net/nozzle-k-factor-calculator","description":"Free K-factor calculator for sprinklers and spray nozzles: find the flow, the pressure or the K-factor, in metric or US units, for one nozzle or many.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
+<style>
+/* the free calculators (26 Nov 2026) */
+.calc { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start; }
+.calc > * { min-width: 0; }
+.calc-in, .calc-out { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.calc h2.calc-h { font-size: 21px; margin: 0 0 18px; letter-spacing: -.01em; }
+.calc .f { margin-bottom: 16px; }
+.calc .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.calc .f2 > * { min-width: 0; }
+.calc label, .calc legend { display: block; font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 6px; letter-spacing: .03em; }
+.calc label .u { font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.calc input[type=number], .calc select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fbfdff; color: var(--ink); }
+.calc input:focus, .calc select:focus { outline: 2px solid #b9dbf6; border-color: var(--blue); }
+.calc .pair { display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.calc small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+.calc fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.calc .radios { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.calc .radios label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); margin: 0; cursor: pointer; }
+.calc .res { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc .res > span { color: var(--soft); font-size: 15px; }
+.calc .res b { font-size: 22px; color: var(--deep); white-space: nowrap; }
+.calc .res b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--soft); margin-left: 5px; }
+.calc .res.main b { font-size: 30px; color: var(--blue); }
+.calc .res .x { display: block; font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+.calc .msg { display: none; margin-top: 16px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.calc .msg.on { display: block; }
+.calc .msg.warn { background: #fff7e8; border: 1px solid #f6d49a; color: #6b4300; }
+.calc .msg.info { background: var(--pale); border: 1px solid var(--line); color: var(--deep); }
+.calc .private { font-size: 13.5px; color: var(--dim); margin-top: 16px; }
+.calc .btn.line { padding: 10px 18px; font-size: 14.5px; }
+.calc-text { max-width: 860px; margin: 0 auto; }
+.calc-text > p, .calc-text li { color: var(--soft); font-size: 16.5px; margin-top: 12px; }
+.calc-text ul { margin: 6px 0 0 22px; }
+.calc-text h3 { font-size: 19px; margin-top: 30px; }
+.calc-text a { color: var(--blue); }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 19px; font-weight: 600; color: var(--deep); margin: 18px 0 6px; overflow-x: auto; }
+.formula span { display: inline-block; white-space: nowrap; }
+.formula.multi span { margin-right: 30px; }
+.formula + .formula { margin-top: 10px; }
+.calc-text table.data { margin-top: 16px; }
+.calc-text table.data td:last-child { white-space: nowrap; }
+.faq2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.faq2 > * { min-width: 0; }
+.faq2 .feature h3 { font-size: 17px; }
+.faq2 .feature a { color: var(--blue); }
+.tools .tool { display: flex; flex-direction: column; transition: .2s; }
+.tools a.tool:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(6, 42, 82, .16); }
+.tools .tool .more { margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 600; font-size: 14.5px; }
+.tools .tool.soon { border-style: dashed; background: transparent; }
+@media (max-width: 600px) { table.calc-steps, table.calc-steps tbody, table.calc-steps tr, table.calc-steps td { display: block; } table.calc-steps tr:first-child { display: none; } table.calc-steps td { border-top: 0; padding: 1px 14px; } table.calc-steps tr td:first-child { padding-top: 12px; font-weight: 600; color: var(--deep); } table.calc-steps tr td:last-child { padding-bottom: 12px; } table.calc-steps tr + tr { border-top: 1px solid var(--line); } table.calc-steps td:nth-child(2) { color: var(--soft); font-size: 13px; } }
+@media (max-width: 960px) { .calc, .faq2 { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 22px 18px; } .formula { font-size: 16px; padding: 14px 16px; } .calc .res.main b { font-size: 26px; } .calc-text table.data td:last-child { white-space: normal; } }
+</style>
+<style>
+.calc .sketch { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdff; padding: 6px; }
+.calc .sketch svg { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; }
+.calc [hidden] { display: none !important; }
+.calc-text table.data.num td { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="top">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+  <a class="btn white" href="contact.html">Free trial</a>
+</div></header>
+<div class="hero page-hero plain"><div class="wrap">
+  <div><div class="kicker">Free calculator</div><h1>Nozzle K-factor calculator</h1><p>The flow, the pressure or the K-factor of a sprinkler or a spray nozzle, from Q = K &radic;P, in metric or US units, for one nozzle or many. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
+  
+</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,100 720,10 1080,40 C1260,55 1380,70 1440,60 L1440,90 L0,90 Z" fill="#fff"/></svg></div>
+</div>
+<section id="calc" style="padding-top:44px"><div class="wrap">
+  <noscript><p class="center" style="margin-bottom:24px;color:#5b6b7b">The calculator needs JavaScript. The formula and the worked example below give the same result by hand.</p></noscript>
+  <div class="calc">
+    <form class="calc-in" id="c-form" autocomplete="off" novalidate>
+      <h2 class="calc-h">Your nozzle</h2>
+      <div class="f"><label for="nk-find">FIND</label><select id="nk-find"><option value="q" selected>The flow</option><option value="p">The pressure</option><option value="k">The K-factor</option></select></div>
+      <div class="f" id="nk-k-f"><label for="nk-k">K-FACTOR <span class="u">metric: L/min and bar, US: gpm and psi</span></label><div class="pair"><input id="nk-k" type="number" inputmode="decimal" step="any" min="0" value="80"><select id="nk-ku" aria-label="K-factor unit"><option value="si" selected>metric</option><option value="us">US</option></select></div></div>
+      <div class="f" id="nk-p-f"><label for="nk-p">PRESSURE AT THE NOZZLE</label><div class="pair"><input id="nk-p" type="number" inputmode="decimal" step="any" min="0" value="1.5"><select id="nk-pu" aria-label="Pressure unit"><option value="bar" selected>bar</option><option value="psi">psi</option></select></div></div>
+      <div class="f2"><div class="f" id="nk-q-f" hidden><label for="nk-q">FLOW OF ONE NOZZLE</label><input id="nk-q" type="number" inputmode="decimal" step="any" min="0" value="100"></div><div class="f"><label for="nk-qu">FLOW UNIT</label><select id="nk-qu"><option value="lmin" selected>L/min</option><option value="m3h">m&sup3;/h</option><option value="gpm">US gpm</option></select></div></div>
+      <div class="f"><label for="nk-n">NUMBER OF NOZZLES</label><input id="nk-n" type="number" inputmode="decimal" step="any" min="1" value="10"><small>All at the same pressure.</small></div>
+      <button class="btn line" type="button" id="c-ex">Reset to the worked example</button>
+    </form>
+    <div class="calc-out">
+      <h2 class="calc-h">Results</h2>
+      <div class="res main"><span>Flow of one nozzle</span><b><span id="nk-o-q">&ndash;</span><i id="nk-u-q">L/min</i></b></div>
+      <div class="res"><span>Pressure at the nozzle</span><b><span id="nk-o-p">&ndash;</span><i id="nk-u-p">bar</i></b></div>
+      <div class="res"><span>K-factor<span class="x">in gpm and psi: <span id="nk-o-ku">&ndash;</span></span></span><b><span id="nk-o-k">&ndash;</span><i>L/min, bar</i></b></div>
+      <div class="res main"><span>All the nozzles together</span><b><span id="nk-o-t">&ndash;</span><i id="nk-u-t">L/min</i></b></div>
+      <div class="res"><span>The same nozzle as a Kv<span class="x">Cv (US): <span id="nk-o-cv">&ndash;</span></span></span><b><span id="nk-o-kv">&ndash;</span><i>m&sup3;/h, bar</i></b></div>
+
+      <div class="msg" id="c-msg" role="status"></div>
+      <p class="private">The calculation runs in your browser: nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="pale"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">The formulas</span><h2>How the K-factor works.</h2></div>
+  <p>The flow of a nozzle or a sprinkler grows with the square root of the pressure at it:</p>
+  <div class="formula multi"><span>Q = K &middot; &radic;P</span><span>P = (Q / K)&sup2;</span><span>K = Q / &radic;P</span></div>
+  <ul><li>Metric: Q in L/min and P in bar. US: Q in gpm and P in psi.</li><li>From US to metric: K (L/min, bar) = 14.42 &times; K (gpm, psi).</li><li>As a valve coefficient: K (L/min, bar) = 16.67 &times; Kv.</li></ul>
+  <h3>Sprinkler K-factors, US and metric</h3>
+  <div style="overflow-x:auto"><table class="data num"><tr><th>K, gpm and psi</th><th>Metric name</th><th>Exact, L/min and bar</th></tr><tr><td>2.8</td><td>40</td><td>40.37</td></tr><tr><td>5.6</td><td>80</td><td>80.73</td></tr><tr><td>8</td><td>115</td><td>115.3</td></tr><tr><td>11.2</td><td>160</td><td>161.5</td></tr><tr><td>14</td><td>200</td><td>201.8</td></tr><tr><td>16.8</td><td>240</td><td>242.2</td></tr><tr><td>25.2</td><td>360</td><td>363.3</td></tr></table></div>
+  <p>The metric name is the rounded number sprinklers are sold under. For a design, use the K of the maker's data sheet.</p>
+  <p>Starting from the hole? Use <a href="orifice-cv-converter.html">orifice to K-factor and Cv</a>. Sizing the pipe to the nozzle? <a href="pressure-drop-calculator.html">Pipe pressure drop</a>.</p></div></div></section>
+<section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>10 nozzles of K 80 at 1.5 bar.</h2></div><p>These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Flow of one nozzle</td><td>80 &times; &radic;1.5</td><td><b>97.98 L/min</b></td></tr><tr><td>All the nozzles</td><td>10 &times; 97.98</td><td><b>979.8 L/min</b></td></tr><tr><td>K in US units</td><td>80 / 14.42</td><td>5.55</td></tr></table></div><p>Twice the pressure gives 41 % more flow; twice the flow needs four times the pressure.</p></div></div></section>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Nozzle K-factors, in short.</h2></div><div class="faq2"><div class="feature"><h3>What is the K-factor of a nozzle?</h3><p>The flow it passes at a pressure of 1 bar, in L/min (or at 1 psi, in gpm). A larger K passes more water at the same pressure.</p></div><div class="feature"><h3>Is a metric K the same number as a US K?</h3><p>No. The metric number is 14.42 times the US one: the sprinkler called K 5.6 in the US is called K 80 in metric.</p></div><div class="feature"><h3>Which pressure do I use?</h3><p>The pressure at the nozzle inlet while it flows, not the static pressure of the line and not the pressure at the pump. Your code and the maker's data sheet give the minimum.</p></div><div class="feature"><h3>Can I use it for a whole deluge system?</h3><p>For each nozzle, yes. In the system the pressure is different at every nozzle, and the nozzles near the valve pass more than the remotest one. The <a href="liquid.html">Liquid mode of Flowmax</a> solves them all together.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+(function () {
+  'use strict';
+  var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var s = el(id).value; return s === '' ? NaN : Number(s); }
+  function fmt(x) {
+    if (!isFinite(x)) return DASH;
+    var a = Math.abs(x);
+    if (a === 0) return '0';
+    if (a < 1) return String(Number(x.toPrecision(3)));
+    var s = x.toFixed(a >= 1000 ? 0 : a >= 100 ? 1 : 2);
+    return a >= 1000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function put(id, x) { el(id).textContent = fmt(x); }
+  function plain(x) { return String(Number(x.toPrecision(6))); }   // a value as typed : 1, 0.5, 12.5
+  function blank(ids) { ids.forEach(function (i) { el(i).textContent = DASH; }); }
+  function say(id, cls, text) { var m = el(id); m.className = 'msg' + (text ? ' on ' + cls : ''); m.innerHTML = text || ''; }
+  function flow(q, unit) { return unit === 'lmin' ? q / 60000 : q / 3600; }   // m3/s
+  function setUnit(sel, u) { sel.value = u; sel.dataset.last = u; }
+  function swapUnit(inp, sel) {   // the flow stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var q = Number(inp.value), last = sel.dataset.last;
+      if (inp.value !== '' && q > 0 && sel.value !== last) inp.value = Number((sel.value === 'lmin' ? q * 60000 / 3600 : q * 3600 / 60000).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  function live(form, run) {
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  }
+
+  var KV_CV = 0.8649776554416778, K_US = 14.416294257361296, K_KV = 1000 / 60, P_ATM = 1.01325;
+  function show(id, on) { el(id).hidden = !on; }
+  function swap(inp, sel, f) {   // f : unit -> factor to one common unit ; the quantity stays the same when its unit changes
+    sel.dataset.last = sel.value;
+    sel.addEventListener('change', function () {
+      var x = Number(inp.value);
+      if (inp.value !== '' && isFinite(x) && sel.value !== sel.dataset.last) inp.value = Number((x * f[sel.dataset.last] / f[sel.value]).toPrecision(6));
+      sel.dataset.last = sel.value;
+    });
+  }
+  var FU = { m3h: 1, lmin: 0.06, gpm: 0.2271247070 }, PU = { bar: 1, psi: 0.0689475729 };
+  function psat(t) {   // bar abs, t in deg C : IAPWS-IF97, region 4
+    var T = t + 273.15, th = T - 0.23855557567849 / (T - 650.17534844798);
+    var A = th * th + 1167.0521452767 * th - 724213.16703206, B = -17.073846940092 * th * th + 12020.82470247 * th - 3232555.0322333;
+    var C = 14.91510861353 * th * th - 4823.2657361591 * th + 405113.40542057;
+    return 10 * Math.pow(2 * C / (-B + Math.sqrt(B * B - 4 * A * C)), 4);
+  }
+  function rhow(t) {   // kg/m3 : Kell (1975), 0 to 150 deg C
+    return (999.83952 + 16.945176 * t - 7.9870401e-3 * t * t - 46.170461e-6 * t * t * t + 105.56302e-9 * Math.pow(t, 4) - 280.54253e-12 * Math.pow(t, 5)) / (1 + 16.87985e-3 * t);
+  }
+  function muw(t) { return 2.414e-5 * Math.pow(10, 247.8 / (t + 133.15)); }   // Pa.s
+
+  var EX = {"q": 100, "p": 1.5, "k": 80, "n": 10}, ids = ['nk-o-q', 'nk-o-p', 'nk-o-k', 'nk-o-ku', 'nk-o-t', 'nk-o-kv', 'nk-o-cv'], QF = { lmin: 1, m3h: 1000 / 60, gpm: 3.785411784 };
+  function run() {
+    var f = el('nk-find').value, fq = QF[el('nk-qu').value], fp = PU[el('nk-pu').value];
+    show('nk-q-f', f !== 'q'); show('nk-p-f', f !== 'p'); show('nk-k-f', f !== 'k');
+    var q = val('nk-q') * fq, p = val('nk-p') * fp, k = val('nk-k') * (el('nk-ku').value === 'us' ? K_US : 1), n = val('nk-n');
+    if (f === 'q') q = p > 0 ? k * Math.sqrt(p) : NaN; else if (f === 'p') p = k > 0 && q > 0 ? Math.pow(q / k, 2) : NaN; else k = p > 0 ? q / Math.sqrt(p) : NaN;
+    var un = { lmin: 'L/min', m3h: 'm³/h', gpm: 'US gpm' }[el('nk-qu').value];
+    el('nk-u-q').textContent = un; el('nk-u-t').textContent = un; el('nk-u-p').textContent = el('nk-pu').value;
+    if (!(q > 0 && p > 0 && k > 0 && n >= 1)) { blank(ids); say('c-msg', 'info', 'Enter the two values you know, greater than zero, and at least one nozzle.'); return; }
+    put('nk-o-q', q / fq); put('nk-o-p', p / fp); put('nk-o-k', k); put('nk-o-ku', k / K_US);
+    put('nk-o-t', n * q / fq); put('nk-o-kv', k / K_KV); put('nk-o-cv', k / K_KV / KV_CV);
+    say('c-msg', 'info', n > 1 ? 'The total takes every nozzle at the same pressure. In a real system each nozzle has its own pressure, so the total is higher than from the remotest nozzle alone.' : '');
+  }
+  swap(el('nk-q'), el('nk-qu'), QF); swap(el('nk-p'), el('nk-pu'), PU); swap(el('nk-k'), el('nk-ku'), { si: 1, us: K_US });
+  live(el('c-form'), run);
+  el('c-ex').addEventListener('click', function () {
+    el('nk-find').value = 'q'; setUnit(el('nk-qu'), 'lmin'); setUnit(el('nk-pu'), 'bar'); setUnit(el('nk-ku'), 'si');
+    ['q', 'p', 'k', 'n'].forEach(function (i) { el('nk-' + i).value = EX[i]; });
+    run();
+  });
+  run();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+      <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
+    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
+    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  </div>
+  <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
+</div></footer>
+<script src="js/site.js?v=202611301752"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
