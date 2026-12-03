@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202611301752">
+<link rel="stylesheet" href="css/site.css?v=202612031524">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Control valve Cv calculator (liquid)","url":"https://processtool.net/control-valve-cv-calculator","description":"Free control valve Cv calculator for liquids: Cv and Kv from the flow and pressures, choked flow limit, valve opening and cavitation warning.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
 <style>
@@ -83,10 +83,10 @@
 <body>
 <div class="top">
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
-  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="brand" href="/" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas & Multiphase</a><a href="/calculators" class=on>Free calculators</a></div></div><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   <button class="menu-btn" aria-label="Menu">&#9776;</button>
-  <a class="btn white" href="contact.html">Free trial</a>
+  <a class="btn white" href="/contact">Free trial</a>
 </div></header>
 <div class="hero page-hero plain"><div class="wrap">
   <div><div class="kicker">Free calculator</div><h1>Control valve Cv calculator (liquid)</h1><p>The Cv and Kv a control valve needs for a liquid, from the flow and the pressures, with the choked flow limit and the opening of the valve you have. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
@@ -133,10 +133,10 @@
   <li>Gauge pressures are turned into absolute ones with 1.01325 bar.</li></ul>
   <h3>The limits of this calculator</h3>
   <ul><li>Turbulent flow and a valve of the line's size: no reducers (F<sub>P</sub> = 1) and no correction for a viscous liquid.</li><li>Liquids only. Gas and steam have their own formulas.</li><li>Cavitation noise and damage can start well below the choked limit: the maker's data decides.</li><li>The opening is an estimate from the ideal characteristic. The maker's table of Cv against travel is better.</li></ul>
-  <p>Only converting? Use the <a href="kv-cv-converter.html">Kv to Cv converter</a>.</p></div></div></section>
+  <p>Only converting? Use the <a href="/kv-cv-converter">Kv to Cv converter</a>.</p></div></div></section>
 <section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>80 m&sup3;/h of water, from 6 to 4.5 barg.</h2></div><p>Water at 20 &deg;C through a globe valve with F<sub>L</sub> = 0.9, a rated Cv of 160 and an equal percentage characteristic. These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Pressure drop</td><td>6 &minus; 4.5</td><td>1.50 bar</td></tr><tr><td>Factor F<sub>F</sub></td><td>0.96 &minus; 0.28 &times; &radic;(0.0234 / 220.64)</td><td>0.9571</td></tr><tr><td>Choked limit</td><td>0.9&sup2; &times; (7.0133 &minus; 0.9571 &times; 0.0234)</td><td>5.66 bar: not choked</td></tr><tr><td>Kv required</td><td>80 &times; &radic;(0.9991 / 1.5)</td><td><b>65.29</b></td></tr><tr><td>Cv required</td><td>65.29 / 0.8650</td><td><b>75.48</b></td></tr><tr><td>Opening</td><td>1 + ln(75.48 / 160) / ln 50</td><td><b>80.80 %</b></td></tr></table></div><p>The valve works at about 81 % open in this case. Check the other flows of the system the same way.</p></div></div></section>
-<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Control valve Cv, in short.</h2></div><div class="faq2"><div class="feature"><h3>What pressure drop should the valve have?</h3><p>Enough to control the flow. A common minimum for a liquid is about 0.7 bar (10 psi), and some specifications ask for a share of the friction of the line. Yours has the last word.</p></div><div class="feature"><h3>What is choked flow?</h3><p>Inside the valve the pressure falls below the outlet pressure. When it reaches the vapour pressure, vapour forms and the flow stops growing with the pressure drop. If the bubbles collapse downstream, the valve cavitates; if the outlet is below the vapour pressure, the liquid flashes.</p></div><div class="feature"><h3>Where do I find F<sub>L</sub>?</h3><p>In the maker's table, beside the Cv. It changes with the opening, so use the value at the opening you find. It only matters near the choked limit.</p></div><div class="feature"><h3>How does the rest of the line change the answer?</h3><p>P1 and P2 are not fixed: they move with the flow, through the pump curve and the friction of the line. The <a href="liquid.html">Liquid mode of Flowmax</a> solves the pump, the line and the valve together.</p></div></div></div></section>
-<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Control valve Cv, in short.</h2></div><div class="faq2"><div class="feature"><h3>What pressure drop should the valve have?</h3><p>Enough to control the flow. A common minimum for a liquid is about 0.7 bar (10 psi), and some specifications ask for a share of the friction of the line. Yours has the last word.</p></div><div class="feature"><h3>What is choked flow?</h3><p>Inside the valve the pressure falls below the outlet pressure. When it reaches the vapour pressure, vapour forms and the flow stops growing with the pressure drop. If the bubbles collapse downstream, the valve cavitates; if the outlet is below the vapour pressure, the liquid flashes.</p></div><div class="feature"><h3>Where do I find F<sub>L</sub>?</h3><p>In the maker's table, beside the Cv. It changes with the opening, so use the value at the opening you find. It only matters near the choked limit.</p></div><div class="feature"><h3>How does the rest of the line change the answer?</h3><p>P1 and P2 are not fixed: they move with the flow, through the pump curve and the friction of the line. The <a href="/liquid">Liquid mode of Flowmax</a> solves the pump, the line and the valve together.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="/contact">Request a free trial</a><a class="btn out" href="/calculators">All free calculators</a></div></div><script>
 (function () {
   'use strict';
   var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
@@ -240,16 +240,16 @@
 </script>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+    <div><a class="brand" href="/"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
       <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
-    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
-    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
-      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
-    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    <div><h4>Flowmax</h4><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas &amp; Multiphase</a><a href="/case-study-lng">Case study: LNG plant</a><a href="/case-study-fire-water">Case study: fire water</a><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/validation">Validation</a><a href="/manual/">Online manual</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="/pressure-drop-calculator">Pipe pressure drop</a><a href="/surge-pressure-calculator">Water hammer surge</a><a href="/calculators">All calculators</a></div>
+    <div><h4>Legal</h4><a href="/terms-and-conditions">Terms and Conditions</a><a href="/refund-policy">Refund Policy</a><a href="/privacy-policy">Privacy Policy</a></div>
   </div>
   <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
 </div></footer>
-<script src="js/site.js?v=202611301752"></script>
+<script src="js/site.js?v=202612031524"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202611261842">
+<link rel="stylesheet" href="css/site.css?v=202612031524">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pipe pressure drop calculator (Hazen-Williams)","url":"https://processtool.net/pressure-drop-calculator","description":"Free Hazen-Williams calculator for water pipes: velocity, head loss and pressure drop in bar and kPa from flow, diameter, length and C-factor.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
 <style>
@@ -77,10 +77,10 @@
 <body>
 <div class="top">
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
-  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="brand" href="/" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas & Multiphase</a><a href="/calculators" class=on>Free calculators</a></div></div><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   <button class="menu-btn" aria-label="Menu">&#9776;</button>
-  <a class="btn white" href="contact.html">Free trial</a>
+  <a class="btn white" href="/contact">Free trial</a>
 </div></header>
 <div class="hero page-hero plain"><div class="wrap">
   <div><div class="kicker">Free calculator</div><h1>Pipe pressure drop calculator (Hazen-Williams)</h1><p>The friction head loss and the pressure drop of water in a pipe, by the Hazen-Williams formula: give the flow, the internal diameter, the length and the C-factor. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
@@ -130,7 +130,7 @@
     <li>Straight pipe only: elbows, tees and valves add their own loss. Add their equivalent length to L, or give each its K-factor in a network model.</li>
     <li>One pipe, one flow. In a network the flow splits between the branches, and the pressure drop of each branch depends on all the others.</li>
   </ul>
-  <p>A valve on this line that can close fast? Check the surge with the <a href="surge-pressure-calculator.html">water hammer calculator</a>.</p>
+  <p>A valve on this line that can close fast? Check the surge with the <a href="/surge-pressure-calculator">water hammer calculator</a>.</p>
 </div></div></section>
 <section id="example"><div class="wrap"><div class="calc-text">
   <div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>100 m&sup3;/h in a 150 mm steel line.</h2></div>
@@ -142,7 +142,7 @@
   <div class="center"><span class="label">Questions</span><h2>Pressure drop by Hazen-Williams.</h2></div>
   <div class="faq2"><div class="feature"><h3>Which C-factor should I use?</h3><p>The one your project specification gives. As a guide: about 120 for new steel, 100 for steel after years of service, 140 for cement-lined ductile iron and 150 for PE and PVC. Fire protection codes such as NFPA 13 have their own table, with 120 for black steel in wet systems and 100 in dry systems.</p></div><div class="feature"><h3>Can I use it for fire water?</h3><p>Yes. Hazen-Williams is the friction formula of fire water calculations to NFPA 13, 15 and 24. The codes write it with an exponent of 1.85 and their own units; the two forms agree within about 1 %. For the worked example the codes' SI form gives 0.993 bar of friction, against 0.996 bar here.</p></div><div class="feature"><h3>Does it include fittings and valves?</h3><p>No, only the straight pipe. Add the equivalent length of each elbow, tee and valve to the pipe length, or model them with their K-factors.</p></div><div class="feature"><h3>Why is my result different from a Darcy-Weisbach calculation?</h3><p>Hazen-Williams is empirical: it was fitted to water at ordinary temperatures, and it keeps C fixed although the friction of a real pipe changes with the velocity and the diameter. Darcy-Weisbach with the Colebrook friction factor holds for any liquid and temperature. For water at usual velocities the two are close; for other fluids, hot water or very low or high velocities, use Darcy-Weisbach.</p></div></div>
 </div></section>
-<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="/contact">Request a free trial</a><a class="btn out" href="/calculators">All free calculators</a></div></div><script>
 (function () {
   'use strict';
   var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
@@ -208,16 +208,16 @@
 </script>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+    <div><a class="brand" href="/"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
       <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
-    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
-    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
-      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
-    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    <div><h4>Flowmax</h4><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas &amp; Multiphase</a><a href="/case-study-lng">Case study: LNG plant</a><a href="/case-study-fire-water">Case study: fire water</a><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/validation">Validation</a><a href="/manual/">Online manual</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="/pressure-drop-calculator">Pipe pressure drop</a><a href="/surge-pressure-calculator">Water hammer surge</a><a href="/calculators">All calculators</a></div>
+    <div><h4>Legal</h4><a href="/terms-and-conditions">Terms and Conditions</a><a href="/refund-policy">Refund Policy</a><a href="/privacy-policy">Privacy Policy</a></div>
   </div>
   <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
 </div></footer>
-<script src="js/site.js?v=202611261842"></script>
+<script src="js/site.js?v=202612031524"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

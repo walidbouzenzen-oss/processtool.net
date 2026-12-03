@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202611301752">
+<link rel="stylesheet" href="css/site.css?v=202612031524">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nozzle K-factor calculator","url":"https://processtool.net/nozzle-k-factor-calculator","description":"Free K-factor calculator for sprinklers and spray nozzles: find the flow, the pressure or the K-factor, in metric or US units, for one nozzle or many.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
 <style>
@@ -83,10 +83,10 @@
 <body>
 <div class="top">
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
-  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="brand" href="/" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas & Multiphase</a><a href="/calculators" class=on>Free calculators</a></div></div><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   <button class="menu-btn" aria-label="Menu">&#9776;</button>
-  <a class="btn white" href="contact.html">Free trial</a>
+  <a class="btn white" href="/contact">Free trial</a>
 </div></header>
 <div class="hero page-hero plain"><div class="wrap">
   <div><div class="kicker">Free calculator</div><h1>Nozzle K-factor calculator</h1><p>The flow, the pressure or the K-factor of a sprinkler or a spray nozzle, from Q = K &radic;P, in metric or US units, for one nozzle or many. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
@@ -125,10 +125,10 @@
   <h3>Sprinkler K-factors, US and metric</h3>
   <div style="overflow-x:auto"><table class="data num"><tr><th>K, gpm and psi</th><th>Metric name</th><th>Exact, L/min and bar</th></tr><tr><td>2.8</td><td>40</td><td>40.37</td></tr><tr><td>5.6</td><td>80</td><td>80.73</td></tr><tr><td>8</td><td>115</td><td>115.3</td></tr><tr><td>11.2</td><td>160</td><td>161.5</td></tr><tr><td>14</td><td>200</td><td>201.8</td></tr><tr><td>16.8</td><td>240</td><td>242.2</td></tr><tr><td>25.2</td><td>360</td><td>363.3</td></tr></table></div>
   <p>The metric name is the rounded number sprinklers are sold under. For a design, use the K of the maker's data sheet.</p>
-  <p>Starting from the hole? Use <a href="orifice-cv-converter.html">orifice to K-factor and Cv</a>. Sizing the pipe to the nozzle? <a href="pressure-drop-calculator.html">Pipe pressure drop</a>.</p></div></div></section>
+  <p>Starting from the hole? Use <a href="/orifice-cv-converter">orifice to K-factor and Cv</a>. Sizing the pipe to the nozzle? <a href="/pressure-drop-calculator">Pipe pressure drop</a>.</p></div></div></section>
 <section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>10 nozzles of K 80 at 1.5 bar.</h2></div><p>These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Flow of one nozzle</td><td>80 &times; &radic;1.5</td><td><b>97.98 L/min</b></td></tr><tr><td>All the nozzles</td><td>10 &times; 97.98</td><td><b>979.8 L/min</b></td></tr><tr><td>K in US units</td><td>80 / 14.42</td><td>5.55</td></tr></table></div><p>Twice the pressure gives 41 % more flow; twice the flow needs four times the pressure.</p></div></div></section>
-<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Nozzle K-factors, in short.</h2></div><div class="faq2"><div class="feature"><h3>What is the K-factor of a nozzle?</h3><p>The flow it passes at a pressure of 1 bar, in L/min (or at 1 psi, in gpm). A larger K passes more water at the same pressure.</p></div><div class="feature"><h3>Is a metric K the same number as a US K?</h3><p>No. The metric number is 14.42 times the US one: the sprinkler called K 5.6 in the US is called K 80 in metric.</p></div><div class="feature"><h3>Which pressure do I use?</h3><p>The pressure at the nozzle inlet while it flows, not the static pressure of the line and not the pressure at the pump. Your code and the maker's data sheet give the minimum.</p></div><div class="feature"><h3>Can I use it for a whole deluge system?</h3><p>For each nozzle, yes. In the system the pressure is different at every nozzle, and the nozzles near the valve pass more than the remotest one. The <a href="liquid.html">Liquid mode of Flowmax</a> solves them all together.</p></div></div></div></section>
-<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+<section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Nozzle K-factors, in short.</h2></div><div class="faq2"><div class="feature"><h3>What is the K-factor of a nozzle?</h3><p>The flow it passes at a pressure of 1 bar, in L/min (or at 1 psi, in gpm). A larger K passes more water at the same pressure.</p></div><div class="feature"><h3>Is a metric K the same number as a US K?</h3><p>No. The metric number is 14.42 times the US one: the sprinkler called K 5.6 in the US is called K 80 in metric.</p></div><div class="feature"><h3>Which pressure do I use?</h3><p>The pressure at the nozzle inlet while it flows, not the static pressure of the line and not the pressure at the pump. Your code and the maker's data sheet give the minimum.</p></div><div class="feature"><h3>Can I use it for a whole deluge system?</h3><p>For each nozzle, yes. In the system the pressure is different at every nozzle, and the nozzles near the valve pass more than the remotest one. The <a href="/liquid">Liquid mode of Flowmax</a> solves them all together.</p></div></div></div></section>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="/contact">Request a free trial</a><a class="btn out" href="/calculators">All free calculators</a></div></div><script>
 (function () {
   'use strict';
   var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
@@ -209,16 +209,16 @@
 </script>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+    <div><a class="brand" href="/"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
       <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
-    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
-    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
-      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
-    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    <div><h4>Flowmax</h4><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas &amp; Multiphase</a><a href="/case-study-lng">Case study: LNG plant</a><a href="/case-study-fire-water">Case study: fire water</a><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/validation">Validation</a><a href="/manual/">Online manual</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="/pressure-drop-calculator">Pipe pressure drop</a><a href="/surge-pressure-calculator">Water hammer surge</a><a href="/calculators">All calculators</a></div>
+    <div><h4>Legal</h4><a href="/terms-and-conditions">Terms and Conditions</a><a href="/refund-policy">Refund Policy</a><a href="/privacy-policy">Privacy Policy</a></div>
   </div>
   <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
 </div></footer>
-<script src="js/site.js?v=202611301752"></script>
+<script src="js/site.js?v=202612031524"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

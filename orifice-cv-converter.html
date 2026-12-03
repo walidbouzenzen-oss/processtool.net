@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202611301752">
+<link rel="stylesheet" href="css/site.css?v=202612031524">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Orifice to Cv converter","url":"https://processtool.net/orifice-cv-converter","description":"Free orifice converter: from an orifice diameter to Cv, Kv, nozzle K-factor and loss coefficient K, and back from any of them to the orifice.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
 <style>
@@ -83,10 +83,10 @@
 <body>
 <div class="top">
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
-  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="brand" href="/" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas & Multiphase</a><a href="/calculators" class=on>Free calculators</a></div></div><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   <button class="menu-btn" aria-label="Menu">&#9776;</button>
-  <a class="btn white" href="contact.html">Free trial</a>
+  <a class="btn white" href="/contact">Free trial</a>
 </div></header>
 <div class="hero page-hero plain"><div class="wrap">
   <div><div class="kicker">Free calculator</div><h1>Orifice to Cv converter</h1><p>Turn an orifice diameter into its Cv, Kv, nozzle K-factor and loss coefficient K, or start from any of them, or from a flow and a pressure drop, and find the orifice. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
@@ -135,10 +135,10 @@
   <ul><li>C is constant: it does not follow the Reynolds number. For a flow meter that must be accurate, use the full equations of ISO 5167.</li>
   <li>Liquids, not choked. A restriction orifice with a large pressure drop can cavitate or flash: check it.</li>
   <li>The thick plate value of 0.80 is typical. It changes with the thickness and the edge, so use the maker's figure when you have it.</li></ul>
-  <p>A control valve instead? <a href="control-valve-cv-calculator.html">Control valve Cv</a>. A sprinkler? <a href="nozzle-k-factor-calculator.html">Nozzle K-factor</a>. Only units? <a href="kv-cv-converter.html">Kv to Cv</a>.</p></div></div></section>
+  <p>A control valve instead? <a href="/control-valve-cv-calculator">Control valve Cv</a>. A sprinkler? <a href="/nozzle-k-factor-calculator">Nozzle K-factor</a>. Only units? <a href="/kv-cv-converter">Kv to Cv</a>.</p></div></div></section>
 <section id="example"><div class="wrap"><div class="calc-text"><div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>A 50 mm restriction orifice in a 100 mm line.</h2></div><p>A sharp-edged plate with C = 0.61, and its permanent loss. These are the calculator's starting values.</p><div style="overflow-x:auto"><table class="data calc-steps"><tr><th>Step</th><th>Calculation</th><th>Result</th></tr><tr><td>Diameter ratio</td><td>50 / 100</td><td>&beta; = 0.5</td></tr><tr><td>Loss coefficient</td><td>( &radic;(1 &minus; 0.5&#8308; &times; (1 &minus; 0.61&sup2;)) / (0.61 &times; 0.5&sup2;) &minus; 1 )&sup2;</td><td><b>29.46</b></td></tr><tr><td>Kv</td><td>&radic;(0.001599 &times; 100&#8308; / 29.46)</td><td><b>73.67</b></td></tr><tr><td>Cv</td><td>73.67 / 0.8650</td><td><b>85.17</b></td></tr><tr><td>Nozzle K-factor</td><td>73.67 &times; 16.667</td><td>1,228</td></tr><tr><td>The same plate, across its taps</td><td>K = 40.31</td><td>Cv 72.81</td></tr></table></div><p>The other way round: start from the Cv of 85.17 and the calculator gives the 50 mm back.</p></div></div></section>
 <section class="pale"><div class="wrap"><div class="center"><span class="label">Questions</span><h2>Orifice and Cv, in short.</h2></div><div class="faq2"><div class="feature"><h3>Can an orifice have a Cv?</h3><p>Yes. An orifice and a valve follow the same law, Q = Kv &radic;(&Delta;P / SG). Say which pressure drop you mean: the permanent loss and the differential across the taps give two different Cv for the same plate.</p></div><div class="feature"><h3>Which one do I compare with a valve?</h3><p>The permanent loss. The Cv of a valve is measured with the pressure taps well away from it, after most of the recovery.</p></div><div class="feature"><h3>Which discharge coefficient do I use?</h3><p>About 0.61 for a thin sharp-edged plate, about 0.80 for a thick plate or a drilled hole, about 0.97 for a rounded nozzle. The maker's value is better.</p></div><div class="feature"><h3>Can I use it for gas?</h3><p>No. A gas expands through the orifice, so the calculation needs the expansion factor and the critical flow limit.</p></div></div></div></section>
-<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="/contact">Request a free trial</a><a class="btn out" href="/calculators">All free calculators</a></div></div><script>
 (function () {
   'use strict';
   var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
@@ -248,16 +248,16 @@
 </script>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+    <div><a class="brand" href="/"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
       <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
-    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
-    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
-      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
-    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    <div><h4>Flowmax</h4><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas &amp; Multiphase</a><a href="/case-study-lng">Case study: LNG plant</a><a href="/case-study-fire-water">Case study: fire water</a><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/validation">Validation</a><a href="/manual/">Online manual</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="/pressure-drop-calculator">Pipe pressure drop</a><a href="/surge-pressure-calculator">Water hammer surge</a><a href="/calculators">All calculators</a></div>
+    <div><h4>Legal</h4><a href="/terms-and-conditions">Terms and Conditions</a><a href="/refund-policy">Refund Policy</a><a href="/privacy-policy">Privacy Policy</a></div>
   </div>
   <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
 </div></footer>
-<script src="js/site.js?v=202611301752"></script>
+<script src="js/site.js?v=202612031524"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

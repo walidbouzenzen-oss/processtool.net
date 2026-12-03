@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202611261842">
+<link rel="stylesheet" href="css/site.css?v=202612031524">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowmax","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","publisher":{"@type":"Organization","name":"ProcessTool","email":"support@processtool.net"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Water hammer surge pressure calculator (Joukowsky)","url":"https://processtool.net/surge-pressure-calculator","description":"Free water hammer calculator: wave speed, Joukowsky surge pressure and critical closure time 2L/a for steel, ductile iron, PVC, PE and GRP pipes.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"ProcessTool","url":"https://processtool.net/"}}</script>
 <style>
@@ -77,10 +77,10 @@
 <body>
 <div class="top">
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
-  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas & Multiphase</a><a href="calculators.html" class=on>Free calculators</a></div></div><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a class="brand" href="/" aria-label="Flowmax home"><img src="img/logo.png" alt="Flowmax logo"><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+  <nav class="nav"><div class="dd"><button class="dd-btn" type="button" aria-haspopup="true">Flowmax <span aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas & Multiphase</a><a href="/calculators" class=on>Free calculators</a></div></div><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   <button class="menu-btn" aria-label="Menu">&#9776;</button>
-  <a class="btn white" href="contact.html">Free trial</a>
+  <a class="btn white" href="/contact">Free trial</a>
 </div></header>
 <div class="hero page-hero plain"><div class="wrap">
   <div><div class="kicker">Free calculator</div><h1>Water hammer surge pressure calculator (Joukowsky)</h1><p>The pressure rise when a valve stops the flow in a pipe: the wave speed, the Joukowsky surge and the critical closure time 2L/a. Free, nothing to install, and nothing you type leaves your browser.</p><div class="cta"><a class="btn white" href="#calc">Calculate</a><a class="btn out" href="#example">Worked example</a></div></div>
@@ -141,7 +141,7 @@
     <li>The wave speed is the thin-wall formula for a pipe free to move along its axis (restraint factor 1). A pipe anchored along its length has a wave speed about 1 % higher in steel and up to about 10 % higher in plastic; for thick-walled plastic pipes, use the supplier's wave speed.</li>
     <li>The slow-closure value is a rough estimate, not a design figure.</li>
   </ul>
-  <p>For pump trips, networks, air vessels, air valves and column separation, use a transient model: the <a href="transient.html">Transient mode of Flowmax</a> solves the whole system by the method of characteristics.</p>
+  <p>For pump trips, networks, air vessels, air valves and column separation, use a transient model: the <a href="/transient">Transient mode of Flowmax</a> solves the whole system by the method of characteristics.</p>
 </div></div></section>
 <section id="example"><div class="wrap"><div class="calc-text">
   <div class="center" style="margin-bottom:10px"><span class="label">Worked example</span><h2>A valve closing on a 200 mm steel line.</h2></div>
@@ -151,9 +151,9 @@
 </div></div></section>
 <section class="pale"><div class="wrap">
   <div class="center"><span class="label">Questions</span><h2>Water hammer and the Joukowsky equation.</h2></div>
-  <div class="faq2"><div class="feature"><h3>What is the Joukowsky equation?</h3><p>&Delta;P = &rho; &middot; a &middot; &Delta;v: the pressure rise when the flow in a pipe is changed faster than the pressure wave can travel to the far end and back, in 2L/a. For a simple pipe without friction or column separation it is the largest rise a valve closure can make.</p></div><div class="feature"><h3>What wave speed should I use?</h3><p>The calculator works it out from the stiffness of the water and of the pipe. Steel and ductile iron lines give about 1,000 to 1,300 m/s, plastic pipes a few hundred metres a second. A little free air in the water lowers it a lot; when the pipe supplier gives a wave speed, use it.</p></div><div class="feature"><h3>Is the surge added to the operating pressure?</h3><p>Yes. Upstream of a closing valve the pressure rises by &Delta;P above the steady pressure; downstream of it, it falls by the same amount. Where the pressure falls to the vapour pressure the water column separates, and when it rejoins the pressure can rise above the Joukowsky value. This calculator does not model it.</p></div><div class="feature"><h3>When do I need a full transient analysis?</h3><p>For pump trips and starts, networks with branches, long lines where friction matters, air valves, air vessels, surge tanks and relief valves, and wherever the pressure can fall to the vapour pressure. These need the method of characteristics on the whole system, as in the <a href="transient.html">Transient mode of Flowmax</a>.</p></div></div>
+  <div class="faq2"><div class="feature"><h3>What is the Joukowsky equation?</h3><p>&Delta;P = &rho; &middot; a &middot; &Delta;v: the pressure rise when the flow in a pipe is changed faster than the pressure wave can travel to the far end and back, in 2L/a. For a simple pipe without friction or column separation it is the largest rise a valve closure can make.</p></div><div class="feature"><h3>What wave speed should I use?</h3><p>The calculator works it out from the stiffness of the water and of the pipe. Steel and ductile iron lines give about 1,000 to 1,300 m/s, plastic pipes a few hundred metres a second. A little free air in the water lowers it a lot; when the pipe supplier gives a wave speed, use it.</p></div><div class="feature"><h3>Is the surge added to the operating pressure?</h3><p>Yes. Upstream of a closing valve the pressure rises by &Delta;P above the steady pressure; downstream of it, it falls by the same amount. Where the pressure falls to the vapour pressure the water column separates, and when it rejoins the pressure can rise above the Joukowsky value. This calculator does not model it.</p></div><div class="feature"><h3>When do I need a full transient analysis?</h3><p>For pump trips and starts, networks with branches, long lines where friction matters, air valves, air vessels, surge tanks and relief valves, and wherever the pressure can fall to the vapour pressure. These need the method of characteristics on the whole system, as in the <a href="/transient">Transient mode of Flowmax</a>.</p></div></div>
 </div></section>
-<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="contact.html">Request a free trial</a><a class="btn out" href="calculators.html">All free calculators</a></div></div><script>
+<div class="band"><h2>A whole network, several cases, pumps and valves?</h2><p>Do it in Flowmax &mdash; request a free trial, with the examples and the training manuals.</p><div class="cta"><a class="btn white" href="/contact">Request a free trial</a><a class="btn out" href="/calculators">All free calculators</a></div></div><script>
 (function () {
   'use strict';
   var G = 9.81, RHO = 1000, DASH = String.fromCharCode(8211);
@@ -227,16 +227,16 @@
 </script>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
+    <div><a class="brand" href="/"><img src="img/logo.png" alt=""><span>Flowmax<small>BY PROCESSTOOL</small></span></a>
       <p style="margin-top:14px;max-width:300px">One platform, three modes: Liquid, Transient and Gas &amp; Multiphase network analysis for process, pipeline, oil &amp; gas and fire water engineers.</p></div>
-    <div><h4>Flowmax</h4><a href="liquid.html">Liquid</a><a href="transient.html">Transient</a><a href="gas-multiphase.html">Gas &amp; Multiphase</a><a href="case-study-lng.html">Case study: LNG plant</a><a href="case-study-fire-water.html">Case study: fire water</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Editions</a><a href="validation.html">Validation</a><a href="manual/index.html">Online manual</a></div>
-    <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
-      <h4 style="margin-top:22px">Free calculators</h4><a href="pressure-drop-calculator.html">Pipe pressure drop</a><a href="surge-pressure-calculator.html">Water hammer surge</a><a href="calculators.html">All calculators</a></div>
-    <div><h4>Legal</h4><a href="terms-and-conditions.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    <div><h4>Flowmax</h4><a href="/liquid">Liquid</a><a href="/transient">Transient</a><a href="/gas-multiphase">Gas &amp; Multiphase</a><a href="/case-study-lng">Case study: LNG plant</a><a href="/case-study-fire-water">Case study: fire water</a><a href="/tutorials">Tutorials</a><a href="/pricing">Editions</a><a href="/validation">Validation</a><a href="/manual/">Online manual</a></div>
+    <div><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact">Free trial</a><a href="mailto:support@processtool.net">support@processtool.net</a>
+      <h4 style="margin-top:22px">Free calculators</h4><a href="/pressure-drop-calculator">Pipe pressure drop</a><a href="/surge-pressure-calculator">Water hammer surge</a><a href="/calculators">All calculators</a></div>
+    <div><h4>Legal</h4><a href="/terms-and-conditions">Terms and Conditions</a><a href="/refund-policy">Refund Policy</a><a href="/privacy-policy">Privacy Policy</a></div>
   </div>
   <div class="base"><span>&copy; 2026 ProcessTool</span><span>Flowmax is a product of ProcessTool</span></div>
 </div></footer>
-<script src="js/site.js?v=202611261842"></script>
+<script src="js/site.js?v=202612031524"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc2a96f7105b4da2b8c9d4dc58d41546"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
